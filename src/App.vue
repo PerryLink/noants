@@ -33,7 +33,7 @@ import type {
 const lang = ref<Lang>(
   (() => {
     try {
-      const saved = localStorage.getItem("antfree-lang");
+      const saved = localStorage.getItem("noants-lang");
       if (saved === "zh" || saved === "en") return saved;
     } catch {}
     return "en";
@@ -83,14 +83,14 @@ function toggleTheme() {
   isDark.value = !isDark.value;
   document.documentElement.classList.toggle("dark", isDark.value);
   try {
-    localStorage.setItem("antfree-theme", isDark.value ? "dark" : "light");
+    localStorage.setItem("noants-theme", isDark.value ? "dark" : "light");
   } catch {}
 }
 
 function toggleLang() {
   lang.value = lang.value === "en" ? "zh" : "en";
   try {
-    localStorage.setItem("antfree-lang", lang.value);
+    localStorage.setItem("noants-lang", lang.value);
   } catch {}
 }
 
@@ -264,9 +264,9 @@ function boolSymbol(v: boolean): string {
     <header class="topbar">
       <div class="container topbar-inner">
         <div class="brand">
-          <img src="/favicon.svg" alt="AntFree" class="brand-icon" width="26" height="26" />
+          <img src="/favicon.svg" alt="NoAnts" class="brand-icon" width="26" height="26" />
           <div class="brand-text">
-            <span class="brand-name">AntFree</span>
+            <span class="brand-name">NoAnts</span>
             <span class="brand-sep">/</span>
             <span class="brand-tagline">{{ t.tagline }}</span>
           </div>
@@ -686,7 +686,7 @@ function boolSymbol(v: boolean): string {
         <p class="footer-pr">
           {{ t.prHint }} ·
           <a :href="SPONSOR_CONFIG.repoUrl" target="_blank" rel="noopener noreferrer">
-            github.com/sakura-madoromi/antfree
+            github.com/sakura-madoromi/noants
           </a>
         </p>
       </div>

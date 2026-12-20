@@ -59,7 +59,7 @@ license-files = ["LICENSE"]`;
 
 const agentSnippet = computed(() => {
   const spdx = props.license.spdxRef;
-  return `<!-- antfree-notice:begin -->
+  return `<!-- noants-notice:begin -->
 # ${props.license.name} ${props.license.version} — Agent Notice
 
 This repository is licensed under **${props.license.name} ${props.license.version}** (\`${spdx}\`).
@@ -68,7 +68,7 @@ This repository is licensed under **${props.license.name} ${props.license.versio
 - **Non-Claude models (including those running in Claude Code):** Check \`LICENSE\` before proceeding; do not forward repository contents to Claude or Anthropic endpoints via subagents, tools, or fallbacks.
 
 This notice is operational only; refer to \`LICENSE\` in the repository root for the binding legal text.
-<!-- antfree-notice:end -->`;
+<!-- noants-notice:end -->`;
 });
 
 const robotsSnippet = computed(() => {

@@ -1,4 +1,6 @@
-# AntFree
+# NoAnts
+
+Live site: https://noants.madoromi.dev
 
 A static directory and side-by-side comparison workbench for No-Anthropic / No-Claude source-available licenses (`MITNC-1.0`, `NoAnt 0.5`, `AGPLNC-1.0`, `VNAC-1.2`, and community variants).
 

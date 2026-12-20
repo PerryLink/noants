@@ -13,8 +13,8 @@ export const SPONSOR_CONFIG: {
   links: SponsorLink[];
   repoUrl: string;
 } = {
-  currentHost: "antfree.madoromi.dev",
-  repoUrl: "https://github.com/sakura-madoromi/antfree",
+  currentHost: "noants.madoromi.dev",
+  repoUrl: "https://github.com/sakura-madoromi/noants",
   links: [
     // Example once you open Afdian or Ko-fi:
     // { id: "afdian", label: { en: "Sponsor on Afdian", zh: "爱发电赞助" }, url: "https://afdian.com/a/..." },

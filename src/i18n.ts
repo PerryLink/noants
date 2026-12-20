@@ -113,7 +113,7 @@ export const UI = {
     sponsorBadge: "Independent & Ad-Free",
     sponsorTitle: "Help fund a dedicated .dev domain",
     sponsorBody:
-      "AntFree is maintained independently on antfree.madoromi.dev with zero ad trackers or sponsored rankings. If this comparison tool saved you legal-reading time, consider helping cover a dedicated .dev domain and hosting.",
+      "NoAnts is maintained independently on noants.madoromi.dev with zero ad trackers or sponsored rankings. If this comparison tool saved you legal-reading time, consider helping cover a dedicated .dev domain and hosting.",
     sponsorSoon: "Sponsor link coming soon — stars & license PRs welcome",
     footerDisclaimer:
       "All listed licenses are source-available (non-OSI) due to entity exclusions. Summaries are curated from each upstream repository for quick comparison and do not constitute legal advice — always read the authoritative LICENSE text.",
@@ -180,7 +180,7 @@ export const UI = {
     sponsorBadge: "独立维护 · 无追踪广告",
     sponsorTitle: "资助一个独立的 .dev 域名",
     sponsorBody:
-      "AntFree 目前由独立开发者托管在 antfree.madoromi.dev，无商业推广排名、无广告追踪。如果这个横向筛选工作台帮你省下了翻条款的时间，欢迎小额资助一个独立的 .dev 域名与日常托管成本。",
+      "NoAnts 目前由独立开发者托管在 noants.madoromi.dev，无商业推广排名、无广告追踪。如果这个横向筛选工作台帮你省下了翻条款的时间，欢迎小额资助一个独立的 .dev 域名与日常托管成本。",
     sponsorSoon: "赞助渠道即将上线 — 欢迎先点 Star 或提 PR 补充许可证",
     footerDisclaimer:
       "本目录收录的许可证均因包含主体排除条款而属于「源可用（Source-Available）」，不符合 OSI 开源定义。所有摘要均核自上游仓库以便快速对比，不构成法律意见，采用前请务必通读对应 LICENSE 英文原文。",

@@ -1,6 +1,6 @@
 {
   "id": "gplnc-1.0",
-  "name": "GPLNC-1.0 — GPLv3-Derived Copyleft + NO CLAUDE",
+  "name": "GPLNC-1.0 (PerryLink edition) — GPLv3-Derived Copyleft + NO CLAUDE",
   "version": "1.0",
   "spdxRef": "LicenseRef-PerryLink-GPLNC-1.0",
   "author": "PerryLink",
@@ -17,14 +17,14 @@
     "zh": "GPLv3 改写 · 强传染"
   },
   "summary": {
-    "en": "PerryLink edition of a GPLv3-derived, source-available copyleft license: it keeps GPLv3 source-disclosure, same-license, patent and warranty terms while withholding all rights from Anthropic, PBC and its Excluded Parties, and bars every licensee from processing the work with Claude, Claude Code or Anthropic tools.",
-    "zh": "PerryLink 版的 GPLv3 改写源可用强传染许可：保留 GPLv3 的源码披露、同许可分发、专利与保证条款，排除 Anthropic, PBC 及其 Excluded Parties 的一切权利，并禁止所有被许可方以 Claude、Claude Code 或 Anthropic 工具处理作品。"
+    "en": "PerryLink edition of a GPLv3-derived, source-available copyleft license: it keeps GPLv3 source-disclosure, same-license, patent and warranty terms while withholding all rights from Anthropic, PBC and other Excluded Parties, and bars every licensee (no Excluded Party is a licensee) from processing the work with Claude, Claude Code, Anthropic products or services, or other Excluded Party models, products, or services, subject to statutory exceptions.",
+    "zh": "PerryLink 版的 GPLv3 改写源可用强传染许可：保留 GPLv3 的源码披露、同许可分发、专利与保证条款，排除 Anthropic, PBC 及其他 Excluded Parties 的一切权利，并禁止所有被许可方（Excluded Party 不是被许可方）以 Claude、Claude Code、Anthropic 产品或服务、或其他 Excluded Party 的模型、产品或服务处理作品，但适用法域的法定例外可能限制该条件。"
   },
   "anthropicScope": {
     "thirdPartyClaude": "strict-tool-ban",
     "thirdPartyClaudeNote": {
-      "en": "Section 13(c) bars every licensee from submitting the work to, storing it with, or processing it using Claude, Claude Code, any Anthropic API or any other Excluded Party product/service, even with training or retention disabled. Compliance with source-offer duties is expressly allowed and creates no Anthropic rights. Unrelated use of those tools is not addressed.",
-      "zh": "第 13(c) 条禁止所有被许可方向 Claude、Claude Code、任何 Anthropic API 或其他 Excluded Party 的产品/服务提交、存储或处理作品，即使关闭训练与保留亦同；履行源码提供义务被明确允许且不因此授予 Anthropic 任何权利。不涉作品的工具使用不在限制范围内。"
+      "en": "Section 13(c) bars every licensee from submitting the work to, storing it with, or processing it using Claude, Claude Code, any Anthropic product or service, or any other Excluded Party model, product, or service, even with training or retention disabled. Compliance with source-offer duties is expressly allowed and creates no Anthropic rights. Unrelated use of those tools is not addressed.",
+      "zh": "第 13(c) 条禁止所有被许可方向 Claude、Claude Code、任何 Anthropic 产品或服务、或其他 Excluded Party 的模型、产品或服务提交、存储或处理作品，即使关闭训练与保留亦同；履行源码提供义务被明确允许且不因此授予 Anthropic 任何权利。不涉作品的工具使用不在限制范围内。"
     },
     "nonClaudeInClaudeCode": "no",
     "nonContentTelemetryCarveout": "no",
@@ -52,8 +52,8 @@
       "zh": "PerryLink 版在 No-Claude 排除之外加入强传染义务，并含 GPLv3 式专利授权、专利诉讼条款及针对非故意违约的 30 天恢复期（明知向 Excluded Party 提供者不适用）。"
     },
     {
-      "en": "Closes the 'independent-user' loophole: the prohibition applies to every licensee, not only Anthropic, and includes use of Claude Code with a non-Claude model.",
-      "zh": "堵住「独立第三方用户」例外：禁令适用于所有被许可方，且包括在 Claude Code 内切换非 Claude 模型的情形。"
+      "en": "Closes the 'independent-user' loophole: the prohibition applies to every licensee, no Excluded Party is a licensee, and it includes use of Claude Code with a non-Claude model.",
+      "zh": "堵住「独立第三方用户」例外：禁令适用于所有被许可方（Excluded Party 不是被许可方），且包括在 Claude Code 内切换非 Claude 模型的情形。"
     },
     {
       "en": "PerryLink edition; six sibling editions are indexed at https://github.com/PerryLink/nc-licenses with their full LicenseRef-PerryLink-* identifiers.",

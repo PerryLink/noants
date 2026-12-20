@@ -1,0 +1,77 @@
+{
+  "id": "gplnc-1.0",
+  "name": "GPLNC-1.0 — GPLv3-Derived Copyleft + NO CLAUDE",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-PerryLink-GPLNC-1.0",
+  "author": "PerryLink",
+  "repo": "PerryLink/gplnc",
+  "repoUrl": "https://github.com/PerryLink/gplnc",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/PerryLink/gplnc/main/LICENSE",
+  "homepageUrl": "https://github.com/PerryLink/nc-licenses",
+  "createdAt": "2026-12-20",
+  "baseFamilies": [
+    "viral"
+  ],
+  "baseLabel": {
+    "en": "GPLv3-style strong copyleft (modified)",
+    "zh": "GPLv3 改写 · 强传染"
+  },
+  "summary": {
+    "en": "PerryLink edition of a GPLv3-derived, source-available copyleft license: it keeps GPLv3 source-disclosure, same-license, patent and warranty terms while withholding all rights from Anthropic, PBC and its Excluded Parties, and bars every licensee from processing the work with Claude, Claude Code or Anthropic tools.",
+    "zh": "PerryLink 版的 GPLv3 改写源可用强传染许可：保留 GPLv3 的源码披露、同许可分发、专利与保证条款，排除 Anthropic, PBC 及其 Excluded Parties 的一切权利，并禁止所有被许可方以 Claude、Claude Code 或 Anthropic 工具处理作品。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "strict-tool-ban",
+    "thirdPartyClaudeNote": {
+      "en": "Section 13(c) bars every licensee from submitting the work to, storing it with, or processing it using Claude, Claude Code, any Anthropic API or any other Excluded Party product/service, even with training or retention disabled. Compliance with source-offer duties is expressly allowed and creates no Anthropic rights. Unrelated use of those tools is not addressed.",
+      "zh": "第 13(c) 条禁止所有被许可方向 Claude、Claude Code、任何 Anthropic API 或其他 Excluded Party 的产品/服务提交、存储或处理作品，即使关闭训练与保留亦同；履行源码提供义务被明确允许且不因此授予 Anthropic 任何权利。不涉作品的工具使用不在限制范围内。"
+    },
+    "nonClaudeInClaudeCode": "no",
+    "nonContentTelemetryCarveout": "no",
+    "employeePrivateUse": "partial",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": false,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "no",
+    "patentGrant": "yes",
+    "networkCopyleft": false,
+    "viralFlowDown": "yes",
+    "coversModelWeights": true,
+    "curePeriod30d": true,
+    "trademarkClean": true,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "b42318",
+  "badgeLabel": "GPLNC--1.0",
+  "highlights": [
+    {
+      "en": "PerryLink edition adds strong copyleft to the No-Claude exclusion, with GPLv3-style patent grants, patent-litigation terms and a 30-day reinstatement period for non-willful breaches (not available for knowing provision to an Excluded Party).",
+      "zh": "PerryLink 版在 No-Claude 排除之外加入强传染义务，并含 GPLv3 式专利授权、专利诉讼条款及针对非故意违约的 30 天恢复期（明知向 Excluded Party 提供者不适用）。"
+    },
+    {
+      "en": "Closes the 'independent-user' loophole: the prohibition applies to every licensee, not only Anthropic, and includes use of Claude Code with a non-Claude model.",
+      "zh": "堵住「独立第三方用户」例外：禁令适用于所有被许可方，且包括在 Claude Code 内切换非 Claude 模型的情形。"
+    },
+    {
+      "en": "PerryLink edition; six sibling editions are indexed at https://github.com/PerryLink/nc-licenses with their full LicenseRef-PerryLink-* identifiers.",
+      "zh": "PerryLink 版；同系列另外六个版本见 https://github.com/PerryLink/nc-licenses ，各版本均使用完整的 LicenseRef-PerryLink-* 标识。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Not open source under the OSD and not approved by OSI or the FSF; not GNU GPLv3 and incompatible with GPLv3, AGPLv3, MPL-2.0 and other NC reciprocal editions. Do not relabel existing GPL code.",
+      "zh": "不符合 OSD，未获 OSI 或 FSF 认可；不是 GNU GPLv3，与 GPLv3、AGPLv3、MPL-2.0 及其他 NC 互惠版本不兼容；不可直接给既有 GPL 代码改许可。"
+    },
+    {
+      "en": "TDM: the license contains only a conditional reservation referencing EU DSM Art. 4(3) to the extent applicable law permits and expressly makes no representation that it creates a TDM opt-out; no machine-readable signal is deployed.",
+      "zh": "TDM：许可仅包含在适用法律允许范围内对欧盟 DSM 第 4(3) 条的附条件权利保留，并明示不保证构成 TDM opt-out，也未部署机器可读信号。"
+    },
+    {
+      "en": "This entry covers the PerryLink edition (LicenseRef-PerryLink-GPLNC-1.0). Unrelated community drafts also use the short name GPLNC-1.0; verify the upstream URL before adopting.",
+      "zh": "本条目为 PerryLink 版（LicenseRef-PerryLink-GPLNC-1.0）；其他独立社区草案也使用 GPLNC-1.0 短名，采用前请核对上游链接。"
+    }
+  ]
+}

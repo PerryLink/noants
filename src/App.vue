@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import {
-  CheckCircle2,
+  ChevronDown,
   ExternalLink,
-  Filter,
   GitPullRequest,
   Globe,
   HeartHandshake,
@@ -10,11 +9,9 @@ import {
   Moon,
   RotateCcw,
   Search,
-  ShieldCheck,
   SlidersHorizontal,
   Sun,
   Table2,
-  XCircle,
 } from "lucide-vue-next";
 import { computed, reactive, ref } from "vue";
 import AdoptionModal from "./components/AdoptionModal.vue";
@@ -23,7 +20,6 @@ import { SPONSOR_CONFIG } from "./data/sponsor";
 import {
   CLAUDE_POLICY_LABELS,
   FAMILY_LABELS,
-  triLabel,
   UI,
   type Lang,
 } from "./i18n";
@@ -48,6 +44,7 @@ const isDark = ref<boolean>(document.documentElement.classList.contains("dark"))
 const viewMode = ref<"cards" | "matrix">("cards");
 const searchQuery = ref<string>("");
 const selectedLicense = ref<LicenseEntry | null>(null);
+const showMoreFilters = ref<boolean>(false);
 
 const selectedFamilies = ref<BaseFamily[]>([]);
 const selectedClaudePolicies = ref<ThirdPartyClaudePolicy[]>([]);
@@ -109,12 +106,20 @@ function toggleClaudePolicy(pol: ThirdPartyClaudePolicy) {
   else selectedClaudePolicies.value.push(pol);
 }
 
-const activeFilterCount = computed(() => {
-  let n = selectedFamilies.value.length + selectedClaudePolicies.value.length;
-  if (searchQuery.value.trim()) n += 1;
+const extraFilterCount = computed(() => {
+  let n = 0;
   for (const v of Object.values(boolFilters)) {
     if (v) n += 1;
   }
+  return n;
+});
+
+const activeFilterCount = computed(() => {
+  let n =
+    selectedFamilies.value.length +
+    selectedClaudePolicies.value.length +
+    extraFilterCount.value;
+  if (searchQuery.value.trim()) n += 1;
   return n;
 });
 
@@ -207,66 +212,79 @@ const filteredLicenses = computed(() => {
   });
 });
 
-const stats = computed(() => ({
-  total: LICENSES.length,
-  closedOk: LICENSES.filter((l) => l.terms.closedSourceCommercial === "yes").length,
-  strictApiOrTool: LICENSES.filter(
-    (l) =>
-      l.anthropicScope.thirdPartyClaude === "content-boundary" ||
-      l.anthropicScope.thirdPartyClaude === "strict-tool-ban" ||
-      l.anthropicScope.thirdPartyClaude === "configurable"
-  ).length,
-  weights: LICENSES.filter((l) => l.terms.coversModelWeights).length,
-}));
-
-function triTone(v: TriState): "ok" | "warn" | "danger" {
-  if (v === "yes") return "ok";
-  if (v === "partial") return "warn";
-  return "danger";
-}
-
 function displayName(lic: LicenseEntry): string {
   return lic.name.includes(lic.version) ? lic.name : `${lic.name} ${lic.version}`;
 }
 
-function boolTone(v: boolean): "ok" | "neutral" {
-  return v ? "ok" : "neutral";
+function cardTraits(lic: LicenseEntry): string[] {
+  const out: string[] = [];
+  if (lic.terms.closedSourceCommercial === "yes") {
+    out.push(lang.value === "en" ? "Closed commercial OK" : "可闭源商用");
+  } else if (lic.terms.networkCopyleft) {
+    out.push(lang.value === "en" ? "Network copyleft" : "网络强传染开源");
+  }
+  if (lic.terms.patentGrant === "yes") {
+    out.push(lang.value === "en" ? "Patent grant" : "专利授权");
+  }
+  if (lic.terms.coversModelWeights) {
+    out.push(lang.value === "en" ? "Model weights" : "含模型权重");
+  }
+  if (lic.anthropicScope.euTdmOptOut) {
+    out.push("EU TDM 4(3)");
+  }
+  if (lic.terms.curePeriod30d) {
+    out.push(lang.value === "en" ? "30d cure" : "30 天恢复");
+  }
+  if (lic.terms.includesAgentGuards) {
+    out.push("CLAUDE.md");
+  }
+  return out;
 }
 
-function boolText(v: boolean): string {
-  return v ? (lang.value === "en" ? "Yes" : "支持") : lang.value === "en" ? "No" : "无";
+function triSymbol(v: TriState): string {
+  if (v === "yes") return "✓";
+  if (v === "partial") return "~";
+  return "–";
+}
+
+function triClass(v: TriState): string {
+  if (v === "yes") return "cell-ok";
+  if (v === "partial") return "cell-warn";
+  return "cell-muted";
+}
+
+function boolSymbol(v: boolean): string {
+  return v ? "✓" : "–";
 }
 </script>
 
 <template>
   <div class="shell">
-    <!-- Top Bar -->
+    <!-- Quiet Top Bar -->
     <header class="topbar">
       <div class="container topbar-inner">
         <div class="brand">
-          <img src="/favicon.svg" alt="AntFree icon" class="brand-icon" width="28" height="28" />
-          <div>
-            <div class="brand-row">
-              <span class="brand-name">AntFree</span>
-              <span class="host-pill mono">{{ SPONSOR_CONFIG.currentHost }}</span>
-            </div>
-            <p class="brand-tagline">{{ t.tagline }}</p>
+          <img src="/favicon.svg" alt="AntFree" class="brand-icon" width="26" height="26" />
+          <div class="brand-text">
+            <span class="brand-name">AntFree</span>
+            <span class="brand-sep">/</span>
+            <span class="brand-tagline">{{ t.tagline }}</span>
           </div>
         </div>
 
         <div class="topbar-actions">
           <button type="button" class="tool-btn" @click="toggleLang">
-            <Globe :size="15" :stroke-width="1.7" />
+            <Globe :size="14" :stroke-width="1.7" />
             <span>{{ lang === "en" ? "中文" : "EN" }}</span>
           </button>
           <button
             type="button"
-            class="tool-btn"
+            class="tool-btn icon-only"
             :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
             @click="toggleTheme"
           >
-            <Sun v-if="isDark" :size="15" :stroke-width="1.7" />
-            <Moon v-else :size="15" :stroke-width="1.7" />
+            <Sun v-if="isDark" :size="14" :stroke-width="1.7" />
+            <Moon v-else :size="14" :stroke-width="1.7" />
           </button>
           <a
             :href="`${SPONSOR_CONFIG.repoUrl}/pulls`"
@@ -274,7 +292,7 @@ function boolText(v: boolean): string {
             rel="noopener noreferrer"
             class="btn-accent"
           >
-            <GitPullRequest :size="14" :stroke-width="1.8" />
+            <GitPullRequest :size="14" :stroke-width="1.7" />
             <span>{{ t.submitPr }}</span>
           </a>
         </div>
@@ -282,31 +300,11 @@ function boolText(v: boolean): string {
     </header>
 
     <main class="container main-content">
-      <!-- Top Control-Plane KPI Strip -->
-      <section class="kpi-strip" aria-label="Directory summary">
-        <div class="kpi-card">
-          <span class="kpi-label">{{ t.statLicenses }}</span>
-          <span class="kpi-value">{{ stats.total }}</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">{{ t.statPermissive }}</span>
-          <span class="kpi-value">{{ stats.closedOk }}</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">{{ t.statStrictTool }}</span>
-          <span class="kpi-value">{{ stats.strictApiOrTool }}</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">{{ t.statWeights }}</span>
-          <span class="kpi-value">{{ stats.weights }}</span>
-        </div>
-      </section>
-
-      <!-- Filter Workbench -->
+      <!-- Compact Filter Workbench -->
       <section class="workbench">
         <div class="wb-top">
           <div class="search-box">
-            <Search :size="15" :stroke-width="1.7" class="search-icon" />
+            <Search :size="14" :stroke-width="1.7" class="search-icon" />
             <input
               v-model="searchQuery"
               type="search"
@@ -317,18 +315,36 @@ function boolText(v: boolean): string {
 
           <div class="wb-right">
             <span class="match-count">
-              {{ t.showingPrefix }} <strong>{{ filteredLicenses.length }}</strong> {{ t.of }}
-              {{ LICENSES.length }} {{ t.licensesUnit }}
+              <strong>{{ filteredLicenses.length }}</strong> / {{ LICENSES.length }}
+              {{ t.licensesUnit }}
             </span>
+
+            <button
+              type="button"
+              class="expander-btn"
+              :class="{ active: showMoreFilters || extraFilterCount > 0 }"
+              :aria-expanded="showMoreFilters"
+              @click="showMoreFilters = !showMoreFilters"
+            >
+              <SlidersHorizontal :size="13" :stroke-width="1.7" />
+              <span>{{ t.moreFilters }}</span>
+              <span v-if="extraFilterCount > 0" class="count-dot">{{ extraFilterCount }}</span>
+              <ChevronDown
+                :size="13"
+                :stroke-width="1.7"
+                class="chev"
+                :class="{ open: showMoreFilters }"
+              />
+            </button>
 
             <button
               v-if="activeFilterCount > 0"
               type="button"
-              class="reset-btn"
+              class="reset-link"
               @click="resetFilters"
             >
-              <RotateCcw :size="13" :stroke-width="1.7" />
-              <span>{{ t.resetFilters }} ({{ activeFilterCount }})</span>
+              <RotateCcw :size="12" :stroke-width="1.7" />
+              <span>{{ t.resetFilters }}</span>
             </button>
 
             <div class="seg-control" role="tablist">
@@ -338,7 +354,7 @@ function boolText(v: boolean): string {
                 :class="{ active: viewMode === 'cards' }"
                 @click="viewMode = 'cards'"
               >
-                <LayoutGrid :size="14" :stroke-width="1.7" />
+                <LayoutGrid :size="13" :stroke-width="1.7" />
                 <span>{{ t.viewCards }}</span>
               </button>
               <button
@@ -347,20 +363,17 @@ function boolText(v: boolean): string {
                 :class="{ active: viewMode === 'matrix' }"
                 @click="viewMode = 'matrix'"
               >
-                <Table2 :size="14" :stroke-width="1.7" />
+                <Table2 :size="13" :stroke-width="1.7" />
                 <span>{{ t.viewMatrix }}</span>
               </button>
             </div>
           </div>
         </div>
 
-        <div class="filter-well">
-          <!-- Classic Base Families -->
+        <!-- Primary 2-row compact filters -->
+        <div class="filter-rows">
           <div class="filter-row">
-            <div class="filter-label">
-              <Filter :size="13" :stroke-width="1.7" />
-              <span>{{ t.filterBase }}</span>
-            </div>
+            <span class="filter-label">{{ t.filterBase }}</span>
             <div class="pill-group">
               <button
                 v-for="fam in ALL_FAMILIES"
@@ -375,108 +388,109 @@ function boolText(v: boolean): string {
             </div>
           </div>
 
-          <!-- Anthropic / Claude Policy -->
           <div class="filter-row">
-            <div class="filter-label">
-              <ShieldCheck :size="13" :stroke-width="1.7" />
-              <span>{{ t.filterAnthropic }}</span>
-            </div>
+            <span class="filter-label">{{ t.filterAnthropic }}</span>
             <div class="pill-group">
               <button
                 v-for="pol in ALL_CLAUDE_POLICIES"
                 :key="pol"
                 type="button"
                 class="filter-pill"
-                :class="[
-                  { active: selectedClaudePolicies.includes(pol) },
-                  `tone-${CLAUDE_POLICY_LABELS[pol].tone}`,
-                ]"
+                :class="{ active: selectedClaudePolicies.includes(pol) }"
                 @click="toggleClaudePolicy(pol)"
               >
-                {{ CLAUDE_POLICY_LABELS[pol][lang] }}
+                {{
+                  lang === "en"
+                    ? CLAUDE_POLICY_LABELS[pol].shortEn
+                    : CLAUDE_POLICY_LABELS[pol].shortZh
+                }}
               </button>
             </div>
           </div>
+        </div>
 
-          <!-- Permissions & Safeguards -->
-          <div class="filter-row">
-            <div class="filter-label">
-              <SlidersHorizontal :size="13" :stroke-width="1.7" />
-              <span>{{ t.filterTerms }}</span>
-            </div>
-            <div class="pill-group">
-              <button
-                type="button"
-                class="filter-pill"
-                :class="{ active: boolFilters.closedSourceCommercial }"
-                @click="boolFilters.closedSourceCommercial = !boolFilters.closedSourceCommercial"
-              >
-                {{ t.fClosedSource }}
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                :class="{ active: boolFilters.patentGrant }"
-                @click="boolFilters.patentGrant = !boolFilters.patentGrant"
-              >
-                {{ t.fPatent }}
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                :class="{ active: boolFilters.coversModelWeights }"
-                @click="boolFilters.coversModelWeights = !boolFilters.coversModelWeights"
-              >
-                {{ t.fWeights }}
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                :class="{ active: boolFilters.nonClaudeInClaudeCode }"
-                @click="boolFilters.nonClaudeInClaudeCode = !boolFilters.nonClaudeInClaudeCode"
-              >
-                {{ t.fNonClaudeCC }}
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                :class="{ active: boolFilters.nonContentTelemetryCarveout }"
-                @click="boolFilters.nonContentTelemetryCarveout = !boolFilters.nonContentTelemetryCarveout"
-              >
-                {{ t.fTelemetryCarveout }}
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                :class="{ active: boolFilters.euTdmOptOut }"
-                @click="boolFilters.euTdmOptOut = !boolFilters.euTdmOptOut"
-              >
-                {{ t.fEuTdm }}
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                :class="{ active: boolFilters.curePeriod30d }"
-                @click="boolFilters.curePeriod30d = !boolFilters.curePeriod30d"
-              >
-                {{ t.fCure30d }}
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                :class="{ active: boolFilters.trademarkClean }"
-                @click="boolFilters.trademarkClean = !boolFilters.trademarkClean"
-              >
-                {{ t.fTrademarkClean }}
-              </button>
-              <button
-                type="button"
-                class="filter-pill"
-                :class="{ active: boolFilters.includesAgentGuards }"
-                @click="boolFilters.includesAgentGuards = !boolFilters.includesAgentGuards"
-              >
-                {{ t.fAgentGuards }}
-              </button>
+        <!-- Progressive disclosure expander for granular checkboxes (0fr -> 1fr) -->
+        <div class="expander-grid" :class="{ open: showMoreFilters }">
+          <div class="expander-inner">
+            <div class="filter-well">
+              <span class="filter-label">{{ t.filterTerms }}</span>
+              <div class="pill-group">
+                <button
+                  type="button"
+                  class="filter-pill"
+                  :class="{ active: boolFilters.closedSourceCommercial }"
+                  @click="boolFilters.closedSourceCommercial = !boolFilters.closedSourceCommercial"
+                >
+                  {{ t.fClosedSource }}
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  :class="{ active: boolFilters.patentGrant }"
+                  @click="boolFilters.patentGrant = !boolFilters.patentGrant"
+                >
+                  {{ t.fPatent }}
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  :class="{ active: boolFilters.coversModelWeights }"
+                  @click="boolFilters.coversModelWeights = !boolFilters.coversModelWeights"
+                >
+                  {{ t.fWeights }}
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  :class="{ active: boolFilters.nonClaudeInClaudeCode }"
+                  @click="boolFilters.nonClaudeInClaudeCode = !boolFilters.nonClaudeInClaudeCode"
+                >
+                  {{ t.fNonClaudeCC }}
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  :class="{ active: boolFilters.nonContentTelemetryCarveout }"
+                  @click="
+                    boolFilters.nonContentTelemetryCarveout =
+                      !boolFilters.nonContentTelemetryCarveout
+                  "
+                >
+                  {{ t.fTelemetryCarveout }}
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  :class="{ active: boolFilters.euTdmOptOut }"
+                  @click="boolFilters.euTdmOptOut = !boolFilters.euTdmOptOut"
+                >
+                  {{ t.fEuTdm }}
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  :class="{ active: boolFilters.curePeriod30d }"
+                  @click="boolFilters.curePeriod30d = !boolFilters.curePeriod30d"
+                >
+                  {{ t.fCure30d }}
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  :class="{ active: boolFilters.trademarkClean }"
+                  @click="boolFilters.trademarkClean = !boolFilters.trademarkClean"
+                >
+                  {{ t.fTrademarkClean }}
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  :class="{ active: boolFilters.includesAgentGuards }"
+                  @click="boolFilters.includesAgentGuards = !boolFilters.includesAgentGuards"
+                >
+                  {{ t.fAgentGuards }}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -486,21 +500,23 @@ function boolText(v: boolean): string {
       <section v-if="filteredLicenses.length === 0" class="empty-card">
         <h3>{{ t.noMatchesTitle }}</h3>
         <p>{{ t.noMatchesDesc }}</p>
-        <button type="button" class="btn-secondary" @click="resetFilters">
-          <RotateCcw :size="14" :stroke-width="1.7" />
+        <button type="button" class="tool-btn" @click="resetFilters">
+          <RotateCcw :size="13" :stroke-width="1.7" />
           <span>{{ t.resetFilters }}</span>
         </button>
       </section>
 
-      <!-- Cards View -->
+      <!-- Clean, Quiet Cards View -->
       <section v-else-if="viewMode === 'cards'" class="card-grid">
         <article v-for="lic in filteredLicenses" :key="lic.id" class="lic-card">
           <div class="lic-head">
-            <div>
+            <div class="lic-title-wrap">
               <h2 class="lic-name">{{ displayName(lic) }}</h2>
-              <div class="lic-meta">
-                <code class="spdx-tag">{{ lic.spdxRef }}</code>
-                <span class="meta-dot">·</span>
+              <div class="lic-sub">
+                <span>{{ lic.baseLabel[lang] }}</span>
+                <span class="dot">·</span>
+                <code class="spdx-inline">{{ lic.spdxRef }}</code>
+                <span class="dot">·</span>
                 <span>{{ lic.author }}</span>
               </div>
             </div>
@@ -516,60 +532,22 @@ function boolText(v: boolean): string {
             </span>
           </div>
 
-          <div class="family-row">
-            <span class="family-chip">{{ lic.baseLabel[lang] }}</span>
-            <span
-              class="mini-chip"
-              :class="`badge-${triTone(lic.terms.closedSourceCommercial)}`"
-            >
-              {{ t.colClosed }}: {{ triLabel(lic.terms.closedSourceCommercial, lang) }}
-            </span>
-            <span class="mini-chip" :class="`badge-${triTone(lic.terms.patentGrant)}`">
-              {{ t.colPatent }}: {{ triLabel(lic.terms.patentGrant, lang) }}
-            </span>
-            <span v-if="lic.terms.curePeriod30d" class="mini-chip badge-ok">
-              {{ t.colCure }}
-            </span>
-            <span v-if="!lic.terms.trademarkClean" class="mini-chip badge-warn">
-              {{ lang === "en" ? "Keeps upstream name" : "保留原品牌名" }}
-            </span>
-          </div>
-
           <p class="lic-summary">{{ lic.summary[lang] }}</p>
 
-          <div class="policy-well">
-            <div class="policy-well-title">{{ t.colClaude3p }}</div>
-            <p class="policy-well-text">{{ lic.anthropicScope.thirdPartyClaudeNote[lang] }}</p>
-            <div class="flag-row">
-              <span class="flag-item">
-                <CheckCircle2
-                  v-if="lic.anthropicScope.nonClaudeInClaudeCode === 'yes'"
-                  :size="13"
-                  class="icon-ok"
-                />
-                <XCircle v-else :size="13" class="icon-danger" />
-                {{ t.colNonClaudeCC }}
-              </span>
-              <span class="flag-item">
-                <CheckCircle2 v-if="lic.terms.coversModelWeights" :size="13" class="icon-ok" />
-                <XCircle v-else :size="13" class="icon-muted" />
-                {{ t.colWeights }}
-              </span>
-              <span class="flag-item">
-                <CheckCircle2 v-if="lic.anthropicScope.euTdmOptOut" :size="13" class="icon-ok" />
-                <XCircle v-else :size="13" class="icon-muted" />
-                {{ t.colEuTdm }}
-              </span>
-              <span class="flag-item">
-                <CheckCircle2 v-if="lic.terms.includesAgentGuards" :size="13" class="icon-ok" />
-                <XCircle v-else :size="13" class="icon-muted" />
-                CLAUDE.md / AGENTS.md
-              </span>
-            </div>
+          <p class="policy-note-line">
+            <span class="policy-prefix">{{ t.filterAnthropic }}:</span>
+            {{ lic.anthropicScope.thirdPartyClaudeNote[lang] }}
+          </p>
+
+          <div class="trait-line">
+            <span v-for="tr in cardTraits(lic)" :key="tr" class="trait-item">{{ tr }}</span>
+            <span v-if="!lic.terms.trademarkClean" class="trait-item trait-warn">
+              {{ lang === "en" ? "Keeps upstream brand" : "含原品牌名" }}
+            </span>
           </div>
 
           <div class="lic-actions">
-            <button type="button" class="btn-primary-sm" @click="selectedLicense = lic">
+            <button type="button" class="inspect-btn" @click="selectedLicense = lic">
               {{ t.inspectKit }}
             </button>
             <div class="lic-links">
@@ -591,7 +569,7 @@ function boolText(v: boolean): string {
         </article>
       </section>
 
-      <!-- Side-by-Side Comparison Matrix -->
+      <!-- Quiet Comparison Matrix -->
       <section v-else class="matrix-card">
         <div class="matrix-scroll">
           <table class="matrix-table">
@@ -600,14 +578,14 @@ function boolText(v: boolean): string {
                 <th class="sticky-col">{{ t.colLicense }}</th>
                 <th>{{ t.colBase }}</th>
                 <th>{{ t.colClaude3p }}</th>
-                <th>{{ t.colNonClaudeCC }}</th>
-                <th>{{ t.colTelemetry }}</th>
-                <th>{{ t.colClosed }}</th>
-                <th>{{ t.colPatent }}</th>
-                <th>{{ t.colWeights }}</th>
-                <th>{{ t.colEuTdm }}</th>
-                <th>{{ t.colCure }}</th>
-                <th>{{ t.colTrademark }}</th>
+                <th class="c">{{ t.colNonClaudeCC }}</th>
+                <th class="c">{{ t.colTelemetry }}</th>
+                <th class="c">{{ t.colClosed }}</th>
+                <th class="c">{{ t.colPatent }}</th>
+                <th class="c">{{ t.colWeights }}</th>
+                <th class="c">{{ t.colEuTdm }}</th>
+                <th class="c">{{ t.colCure }}</th>
+                <th class="c">{{ t.colTrademark }}</th>
               </tr>
             </thead>
             <tbody>
@@ -621,7 +599,7 @@ function boolText(v: boolean): string {
                   <div class="m-name">{{ displayName(lic) }}</div>
                   <code class="m-spdx">{{ lic.spdxRef }}</code>
                 </td>
-                <td>{{ lic.baseLabel[lang] }}</td>
+                <td class="m-muted">{{ lic.baseLabel[lang] }}</td>
                 <td>
                   <span
                     class="status-badge"
@@ -634,57 +612,29 @@ function boolText(v: boolean): string {
                     }}
                   </span>
                 </td>
-                <td>
-                  <span
-                    class="cell-pill"
-                    :class="`badge-${triTone(lic.anthropicScope.nonClaudeInClaudeCode)}`"
-                  >
-                    {{ triLabel(lic.anthropicScope.nonClaudeInClaudeCode, lang) }}
-                  </span>
+                <td class="c" :class="triClass(lic.anthropicScope.nonClaudeInClaudeCode)">
+                  {{ triSymbol(lic.anthropicScope.nonClaudeInClaudeCode) }}
                 </td>
-                <td>
-                  <span
-                    class="cell-pill"
-                    :class="`badge-${triTone(lic.anthropicScope.nonContentTelemetryCarveout)}`"
-                  >
-                    {{ triLabel(lic.anthropicScope.nonContentTelemetryCarveout, lang) }}
-                  </span>
+                <td class="c" :class="triClass(lic.anthropicScope.nonContentTelemetryCarveout)">
+                  {{ triSymbol(lic.anthropicScope.nonContentTelemetryCarveout) }}
                 </td>
-                <td>
-                  <span
-                    class="cell-pill"
-                    :class="`badge-${triTone(lic.terms.closedSourceCommercial)}`"
-                  >
-                    {{ triLabel(lic.terms.closedSourceCommercial, lang) }}
-                  </span>
+                <td class="c" :class="triClass(lic.terms.closedSourceCommercial)">
+                  {{ triSymbol(lic.terms.closedSourceCommercial) }}
                 </td>
-                <td>
-                  <span class="cell-pill" :class="`badge-${triTone(lic.terms.patentGrant)}`">
-                    {{ triLabel(lic.terms.patentGrant, lang) }}
-                  </span>
+                <td class="c" :class="triClass(lic.terms.patentGrant)">
+                  {{ triSymbol(lic.terms.patentGrant) }}
                 </td>
-                <td>
-                  <span class="cell-pill" :class="`badge-${boolTone(lic.terms.coversModelWeights)}`">
-                    {{ boolText(lic.terms.coversModelWeights) }}
-                  </span>
+                <td class="c" :class="lic.terms.coversModelWeights ? 'cell-ok' : 'cell-muted'">
+                  {{ boolSymbol(lic.terms.coversModelWeights) }}
                 </td>
-                <td>
-                  <span class="cell-pill" :class="`badge-${boolTone(lic.anthropicScope.euTdmOptOut)}`">
-                    {{ boolText(lic.anthropicScope.euTdmOptOut) }}
-                  </span>
+                <td class="c" :class="lic.anthropicScope.euTdmOptOut ? 'cell-ok' : 'cell-muted'">
+                  {{ boolSymbol(lic.anthropicScope.euTdmOptOut) }}
                 </td>
-                <td>
-                  <span class="cell-pill" :class="`badge-${boolTone(lic.terms.curePeriod30d)}`">
-                    {{ boolText(lic.terms.curePeriod30d) }}
-                  </span>
+                <td class="c" :class="lic.terms.curePeriod30d ? 'cell-ok' : 'cell-muted'">
+                  {{ boolSymbol(lic.terms.curePeriod30d) }}
                 </td>
-                <td>
-                  <span
-                    class="cell-pill"
-                    :class="lic.terms.trademarkClean ? 'badge-ok' : 'badge-warn'"
-                  >
-                    {{ boolText(lic.terms.trademarkClean) }}
-                  </span>
+                <td class="c" :class="lic.terms.trademarkClean ? 'cell-ok' : 'cell-warn'">
+                  {{ boolSymbol(lic.terms.trademarkClean) }}
                 </td>
               </tr>
             </tbody>
@@ -692,13 +642,13 @@ function boolText(v: boolean): string {
         </div>
       </section>
 
-      <!-- Restrained Domain & Hosting Sponsor Band -->
-      <section class="sponsor-card">
+      <!-- Quiet Domain & Hosting Sponsor Strip -->
+      <section class="sponsor-strip">
         <div class="sponsor-left">
           <div class="sponsor-head">
-            <HeartHandshake :size="16" :stroke-width="1.7" class="sponsor-icon" />
-            <span class="sponsor-badge">{{ t.sponsorBadge }}</span>
-            <h3 class="sponsor-title">{{ t.sponsorTitle }}</h3>
+            <HeartHandshake :size="15" :stroke-width="1.7" class="sponsor-icon" />
+            <span class="sponsor-title">{{ t.sponsorTitle }}</span>
+            <span class="sponsor-meta">{{ t.sponsorBadge }}</span>
           </div>
           <p class="sponsor-body">{{ t.sponsorBody }}</p>
         </div>
@@ -713,7 +663,7 @@ function boolText(v: boolean): string {
               class="btn-accent"
             >
               <span>{{ s.label[lang] }}</span>
-              <ExternalLink :size="13" :stroke-width="1.7" />
+              <ExternalLink :size="12" :stroke-width="1.7" />
             </a>
           </template>
           <a
@@ -721,10 +671,10 @@ function boolText(v: boolean): string {
             :href="SPONSOR_CONFIG.repoUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-secondary"
+            class="tool-btn"
           >
             <span>{{ t.sponsorSoon }}</span>
-            <ExternalLink :size="13" :stroke-width="1.7" />
+            <ExternalLink :size="12" :stroke-width="1.7" />
           </a>
         </div>
       </section>
@@ -759,11 +709,11 @@ function boolText(v: boolean): string {
 }
 
 .container {
-  width: min(1240px, calc(100% - 32px));
+  width: min(1160px, calc(100% - 32px));
   margin: 0 auto;
 }
 
-/* Topbar */
+/* Quiet Top Bar */
 .topbar {
   position: sticky;
   top: 0;
@@ -778,53 +728,49 @@ function boolText(v: boolean): string {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 0;
+  padding: 11px 0;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 
 .brand-icon {
   flex-shrink: 0;
-  border-radius: 7px;
+  border-radius: 6px;
 }
 
-.brand-row {
+.brand-text {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .brand-name {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
-.host-pill {
-  font-size: 11px;
-  color: var(--text-muted);
-  background: var(--bg-well);
-  border: 1px solid var(--border-subtle);
-  padding: 1px 7px;
-  border-radius: 999px;
+.brand-sep {
+  color: var(--border-strong);
+  font-size: 13px;
 }
 
 .brand-tagline {
-  margin: 1px 0 0;
   font-size: 12.5px;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
@@ -832,9 +778,9 @@ function boolText(v: boolean): string {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 32px;
+  height: 30px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-top-color: var(--border-card-top);
@@ -843,21 +789,29 @@ function boolText(v: boolean): string {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--text-primary);
+  text-decoration: none;
   transition: background 120ms ease, border-color 120ms ease;
+}
+
+.tool-btn.icon-only {
+  width: 30px;
+  padding: 0;
+  justify-content: center;
 }
 
 .tool-btn:hover {
   background: var(--bg-card-hover);
-  border-color: var(--accent-border);
+  border-color: var(--border-strong);
+  text-decoration: none;
 }
 
 .btn-accent {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 8px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
   background: var(--accent);
   color: #ffffff;
   font-size: 12.5px;
@@ -879,52 +833,20 @@ html.dark .btn-accent {
 /* Main */
 .main-content {
   flex: 1;
-  padding: 20px 0 32px;
+  padding: 22px 0 36px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
-/* KPI Strip */
-.kpi-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.kpi-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-top-color: var(--border-card-top);
-  border-bottom-color: var(--border-card-bottom);
-  border-radius: 12px;
-  padding: 12px 16px;
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.kpi-label {
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.kpi-value {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-/* Filter Workbench */
+/* Compact Workbench */
 .workbench {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-top-color: var(--border-card-top);
   border-bottom-color: var(--border-card-bottom);
-  border-radius: 14px;
-  padding: 14px 16px 16px;
+  border-radius: 12px;
+  padding: 14px 16px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
@@ -941,8 +863,8 @@ html.dark .btn-accent {
 
 .search-box {
   position: relative;
-  flex: 1 1 320px;
-  max-width: 480px;
+  flex: 1 1 280px;
+  max-width: 420px;
 }
 
 .search-icon {
@@ -956,13 +878,13 @@ html.dark .btn-accent {
 
 .search-input {
   width: 100%;
-  height: 36px;
-  padding: 0 12px 0 34px;
+  height: 34px;
+  padding: 0 12px 0 32px;
   border-radius: 8px;
   background: var(--bg-well);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  font-size: 13.5px;
+  font-size: 13px;
   outline: none;
   transition: border-color 140ms ease, background 140ms ease;
 }
@@ -981,28 +903,72 @@ html.dark .btn-accent {
 
 .match-count {
   font-size: 12.5px;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
-.reset-btn {
+.match-count strong {
+  color: var(--text-primary);
+}
+
+.expander-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   height: 30px;
   padding: 0 10px;
   border-radius: 7px;
-  border: 1px solid var(--danger-border);
-  background: var(--danger-bg);
-  color: var(--danger-text);
-  font-size: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-well);
+  color: var(--text-secondary);
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.expander-btn:hover,
+.expander-btn.active {
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.count-dot {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 0 5px;
+  border-radius: 999px;
+}
+
+.chev {
+  transition: transform 180ms var(--ease-decel);
+}
+
+.chev.open {
+  transform: rotate(180deg);
+}
+
+.reset-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.reset-link:hover {
+  color: var(--text-primary);
 }
 
 .seg-control {
   display: inline-flex;
-  padding: 3px;
-  border-radius: 9px;
+  padding: 2px;
+  border-radius: 8px;
   background: var(--bg-well);
   border: 1px solid var(--border-subtle);
 }
@@ -1011,13 +977,13 @@ html.dark .btn-accent {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 28px;
-  padding: 0 11px;
+  height: 26px;
+  padding: 0 10px;
   border-radius: 6px;
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: background 140ms var(--ease-decel), color 140ms ease;
@@ -1026,85 +992,98 @@ html.dark .btn-accent {
 .seg-btn.active {
   background: var(--bg-card);
   color: var(--text-primary);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-.filter-well {
-  background: var(--bg-well);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 12px 14px;
+.filter-rows {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .filter-row {
   display: grid;
-  grid-template-columns: 185px minmax(0, 1fr);
+  grid-template-columns: 124px minmax(0, 1fr);
   gap: 10px;
-  align-items: start;
+  align-items: center;
 }
 
 .filter-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  padding-top: 5px;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .pill-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .filter-pill {
-  border: 1px solid var(--border-card);
-  background: var(--bg-card);
+  border: 1px solid transparent;
+  background: var(--bg-well);
   color: var(--text-secondary);
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 7px;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 140ms var(--ease-decel);
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
 .filter-pill:hover {
-  border-color: var(--accent-border);
   color: var(--text-primary);
+  border-color: var(--border-card);
 }
 
 .filter-pill.active {
   background: var(--accent-soft);
-  border-color: var(--accent);
+  border-color: var(--accent-border);
   color: var(--accent-text);
   font-weight: 600;
 }
 
-.filter-pill.tone-danger.active {
-  background: var(--danger-bg);
-  border-color: var(--danger-border);
-  color: var(--danger-text);
+/* Fluent 2 Grid 0fr -> 1fr Expander */
+.expander-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms var(--ease-decel);
 }
 
-.filter-pill.tone-warn.active {
-  background: var(--warn-bg);
-  border-color: var(--warn-border);
-  color: var(--warn-text);
+.expander-grid.open {
+  grid-template-rows: 1fr;
 }
 
-.filter-pill.tone-ok.active {
-  background: var(--ok-bg);
-  border-color: var(--ok-border);
-  color: var(--ok-text);
+.expander-inner {
+  overflow: hidden;
 }
 
-/* Cards */
+.filter-well {
+  margin-top: 2px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 11px 12px;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.filter-well .filter-pill {
+  background: var(--bg-card);
+  border-color: var(--border-subtle);
+}
+
+.filter-well .filter-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+/* Quiet Cards */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1116,34 +1095,39 @@ html.dark .btn-accent {
   border: 1px solid var(--border-card);
   border-top-color: var(--border-card-top);
   border-bottom-color: var(--border-card-bottom);
-  border-radius: 14px;
-  padding: 16px 18px;
+  border-radius: 12px;
+  padding: 18px 20px 16px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   gap: 11px;
-  transition: border-color 160ms var(--ease-decel), transform 160ms var(--ease-decel);
+  transition: border-color 150ms var(--ease-decel);
 }
 
 .lic-card:hover {
-  border-color: var(--accent-border);
+  border-color: var(--border-strong);
 }
 
 .lic-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+}
+
+.lic-title-wrap {
+  min-width: 0;
 }
 
 .lic-name {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.3;
+  color: var(--text-primary);
 }
 
-.lic-meta {
+.lic-sub {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1153,39 +1137,26 @@ html.dark .btn-accent {
   flex-wrap: wrap;
 }
 
-.spdx-tag {
+.dot {
+  opacity: 0.5;
+}
+
+.spdx-inline {
   font-size: 11.5px;
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: var(--bg-well);
-  border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
 }
 
-.status-badge,
-.cell-pill,
-.mini-chip,
-.family-chip {
+/* Single semantic anchor per card */
+.status-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
   border: 1px solid transparent;
-}
-
-.family-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.family-chip {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent-text);
 }
 
 .badge-ok {
@@ -1216,117 +1187,93 @@ html.dark .btn-accent {
   margin: 0;
   font-size: 13.5px;
   color: var(--text-secondary);
+  line-height: 1.55;
 }
 
-.policy-well {
-  background: var(--bg-well);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 10px 12px;
+.policy-note-line {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-strong);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.policy-prefix {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: 4px;
+}
+
+/* Neutral quiet trait tags (positive traits only, zero red-cross spam) */
+.trait-line {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
-.policy-well-title {
+.trait-item {
   font-size: 11.5px;
-  font-weight: 700;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  background: var(--bg-well);
+  padding: 2px 8px;
+  border-radius: 5px;
 }
 
-.policy-well-text {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--text-primary);
-}
-
-.flag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 4px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.flag-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.icon-ok {
-  color: var(--ok-text);
-}
-
-.icon-danger {
-  color: var(--danger-text);
-}
-
-.icon-muted {
-  color: var(--text-muted);
+.trait-warn {
+  color: var(--warn-text);
+  background: var(--warn-bg);
 }
 
 .lic-actions {
   margin-top: auto;
-  padding-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
 }
 
-.btn-primary-sm {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 8px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--accent-text);
+.inspect-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
   font-size: 12.5px;
   font-weight: 600;
+  color: var(--accent-text);
   cursor: pointer;
-  transition: background 140ms ease;
 }
 
-.btn-primary-sm:hover {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-html.dark .btn-primary-sm:hover {
-  color: #091716;
+.inspect-btn:hover {
+  text-decoration: underline;
 }
 
 .lic-links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .link-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .link-btn:hover {
-  color: var(--accent-text);
+  color: var(--text-primary);
 }
 
-/* Matrix Table */
+/* Quiet Comparison Matrix */
 .matrix-card {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-top-color: var(--border-card-top);
   border-bottom-color: var(--border-card-bottom);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: var(--shadow-card);
   overflow: hidden;
 }
@@ -1343,17 +1290,22 @@ html.dark .btn-primary-sm:hover {
 
 .matrix-table th,
 .matrix-table td {
-  padding: 10px 12px;
+  padding: 11px 12px;
   text-align: left;
   border-bottom: 1px solid var(--border-subtle);
   white-space: nowrap;
 }
 
+.matrix-table th.c,
+.matrix-table td.c {
+  text-align: center;
+}
+
 .matrix-table th {
   background: var(--bg-well);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .sticky-col {
@@ -1389,12 +1341,33 @@ html.dark .btn-primary-sm:hover {
   color: var(--text-muted);
 }
 
+.m-muted {
+  color: var(--text-secondary);
+}
+
+.cell-ok {
+  color: var(--ok-text);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.cell-warn {
+  color: var(--warn-text);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.cell-muted {
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+
 /* Empty State */
 .empty-card {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: 14px;
-  padding: 36px 20px;
+  border-radius: 12px;
+  padding: 40px 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -1404,26 +1377,25 @@ html.dark .btn-primary-sm:hover {
 
 .empty-card h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
 }
 
 .empty-card p {
   margin: 0 0 8px;
   color: var(--text-secondary);
+  font-size: 13px;
 }
 
-/* Sponsor Card */
-.sponsor-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-top-color: var(--border-card-top);
-  border-bottom-color: var(--border-card-bottom);
-  border-radius: 14px;
-  padding: 16px 20px;
+/* Quiet Sponsor Strip */
+.sponsor-strip {
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
@@ -1436,32 +1408,27 @@ html.dark .btn-primary-sm:hover {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .sponsor-icon {
   color: var(--accent-text);
 }
 
-.sponsor-badge {
-  font-size: 11px;
+.sponsor-title {
+  font-size: 14px;
   font-weight: 600;
-  color: var(--accent-text);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  padding: 1px 8px;
-  border-radius: 999px;
+  color: var(--text-primary);
 }
 
-.sponsor-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
+.sponsor-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
 }
 
 .sponsor-body {
   margin: 0;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-secondary);
 }
 
@@ -1472,38 +1439,16 @@ html.dark .btn-primary-sm:hover {
   flex-wrap: wrap;
 }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 13px;
-  border-radius: 8px;
-  background: var(--bg-well);
-  border: 1px solid var(--border-card);
-  border-bottom-color: var(--border-card-bottom);
-  color: var(--text-primary);
-  font-size: 12.5px;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn-secondary:hover {
-  border-color: var(--accent-border);
-  text-decoration: none;
-}
-
 /* Footer */
 .footer {
   border-top: 1px solid var(--border-subtle);
-  padding: 18px 0 28px;
+  padding: 16px 0 26px;
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -1513,23 +1458,25 @@ html.dark .btn-primary-sm:hover {
   margin: 0;
 }
 
-@media (max-width: 960px) {
-  .kpi-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media (max-width: 920px) {
   .card-grid {
     grid-template-columns: 1fr;
   }
-  .filter-row {
+  .filter-row,
+  .filter-well {
     grid-template-columns: 1fr;
     gap: 6px;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .topbar-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .brand-sep,
+  .brand-tagline {
+    display: none;
   }
 }
 </style>

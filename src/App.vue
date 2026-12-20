@@ -642,8 +642,8 @@ function boolSymbol(v: boolean): string {
         </div>
       </section>
 
-      <!-- Quiet Domain & Hosting Sponsor Strip -->
-      <section class="sponsor-strip">
+      <!-- Quiet Domain & Hosting Sponsor Strip (renders automatically when links are configured) -->
+      <section v-if="SPONSOR_CONFIG.links.length > 0" class="sponsor-strip">
         <div class="sponsor-left">
           <div class="sponsor-head">
             <HeartHandshake :size="15" :stroke-width="1.7" class="sponsor-icon" />

@@ -1,0 +1,62 @@
+{
+  "id": "tactico-apache2nc-1.0",
+  "name": "APACHE2.0NC (Tactico No Claude)",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-APACHE2.0NC-1.0",
+  "author": "tacticodotai",
+  "repo": "tacticodotai/apache2.0nc",
+  "repoUrl": "https://github.com/tacticodotai/apache2.0nc",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/tacticodotai/apache2.0nc/main/LICENSE",
+  "createdAt": "2026-12-19",
+  "baseFamilies": ["apache-2.0"],
+  "baseLabel": {
+    "en": "Apache 2.0-style",
+    "zh": "类 Apache 2.0"
+  },
+  "summary": {
+    "en": "Early Apache 2.0-style license adding Section 10 to exclude Anthropic, PBC and reserve applicable text-and-data-mining rights while preserving Section 3 patent grants for eligible recipients.",
+    "zh": "早期推出的类 Apache 2.0 变体：为合规用户保留第 3 条专利授权，并在第 10 条排除 Anthropic, PBC 及保留文本与数据挖掘权利。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "independent-allowed",
+    "thirdPartyClaudeNote": {
+      "en": "Independent developers, researchers, and companies may use, modify, and redistribute covered work; excludes Anthropic, its affiliates, and automated systems operated by or for them.",
+      "zh": "允许独立开发者、研究者与企业正常使用与分发，排除 Anthropic 及其关联方和代其运行的自动化系统。"
+    },
+    "nonClaudeInClaudeCode": "yes",
+    "nonContentTelemetryCarveout": "yes",
+    "employeePrivateUse": "partial",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": true,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "yes",
+    "patentGrant": "yes",
+    "networkCopyleft": false,
+    "viralFlowDown": "partial",
+    "coversModelWeights": false,
+    "curePeriod30d": false,
+    "trademarkClean": false,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "d92d20",
+  "badgeLabel": "APACHE2.0NC--1.0",
+  "highlights": [
+    {
+      "en": "Preserves Apache 2.0 Section 3 patent grant and patent retaliation for eligible users.",
+      "zh": "为合规接收者完整保留 Apache 2.0 第 3 条专利授权与专利诉讼反制。"
+    },
+    {
+      "en": "Allows public hosting and standard redistribution while passing on Section 10 exclusions.",
+      "zh": "支持常规公开托管与再分发，并向下游保留第 10 条排除声明。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Retains 'APACHE 2.0' in its license title and identifier, which may conflict with Apache Software Foundation trademark guidance on modified texts.",
+      "zh": "标题与标识仍保留 APACHE 2.0 字样，与 ASF 关于修改版须独立更名的商标指引存在摩擦。"
+    }
+  ]
+}

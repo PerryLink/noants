@@ -1,0 +1,62 @@
+{
+  "id": "ncl-1.0",
+  "name": "NO CLAUDE License (NCL-1.0)",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-NCL-1.0",
+  "author": "ayaangazali",
+  "repo": "ayaangazali/ncl",
+  "repoUrl": "https://github.com/ayaangazali/ncl",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/ayaangazali/ncl/main/LICENSE",
+  "createdAt": "2026-12-19",
+  "baseFamilies": ["apache-2.0"],
+  "baseLabel": {
+    "en": "Apache 2.0 + Part A Rider",
+    "zh": "Apache 2.0 + Part A 附加项"
+  },
+  "summary": {
+    "en": "Apache 2.0 word-for-word paired with a concise Part A exclusion rider for Anthropic, PBC, plus an interactive shell installer supporting REUSE layout and NOTICE generation.",
+    "zh": "逐字沿用 Apache 2.0 正文并前置精简 Part A 排除条款，附带支持 REUSE 目录规范与 NOTICE 生成的一键安装脚本。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "independent-allowed",
+    "thirdPartyClaudeNote": {
+      "en": "Excludes Anthropic, its affiliates, staff while working for it, crawlers, training pipelines, products, and models; everyone else keeps Apache-style permissive rights and patent grant.",
+      "zh": "排除 Anthropic 及其关联方、履职员工、爬虫、训练管线、产品与模型；其余用户保留类 Apache 宽松授权与专利许可。"
+    },
+    "nonClaudeInClaudeCode": "yes",
+    "nonContentTelemetryCarveout": "yes",
+    "employeePrivateUse": "yes",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": false,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "yes",
+    "patentGrant": "yes",
+    "networkCopyleft": false,
+    "viralFlowDown": "partial",
+    "coversModelWeights": false,
+    "curePeriod30d": false,
+    "trademarkClean": true,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "d92d20",
+  "badgeLabel": "NCL--1.0",
+  "highlights": [
+    {
+      "en": "Ships a non-destructive install.sh supporting --year, --force backup, and --reuse layout.",
+      "zh": "提供防误覆盖的 install.sh，支持自定义年份、强制备份与 REUSE 规范。"
+    },
+    {
+      "en": "Uses a distinct name (NCL-1.0) and explicitly instructs never to label packages Apache-2.0.",
+      "zh": "采用独立名称 NCL-1.0，并明确要求包元数据不得标为 Apache-2.0。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Structured as a Part A rider atop verbatim Apache 2.0 rather than rewriting §§2–3 grant clauses directly.",
+      "zh": "采用在原版 Apache 2.0 之上加 Part A 附加条款的形式，而非直接在第 2–3 条授权句中改写。"
+    }
+  ]
+}

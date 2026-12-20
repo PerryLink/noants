@@ -1,0 +1,66 @@
+{
+  "id": "agplnc-1.0",
+  "name": "Affero Copyleft + NO CLAUDE",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-AGPLNC-1.0",
+  "author": "l1n80x",
+  "repo": "l1n80x/agplnc-license",
+  "repoUrl": "https://github.com/l1n80x/agplnc-license",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/l1n80x/agplnc-license/main/LICENSE",
+  "createdAt": "2026-12-20",
+  "baseFamilies": ["agpl"],
+  "baseLabel": {
+    "en": "Affero Network Copyleft",
+    "zh": "类 AGPL 网络强传染"
+  },
+  "summary": {
+    "en": "Independent non-FSF network-copyleft license combining AGPL-style SaaS source reciprocity with an unremovable Anthropic exclusion (closing the GNU AGPLv3 §7 strip-out loophole).",
+    "zh": "独立起草的非 FSF 网络强传染许可：同时要求分发与远程 SaaS 部署开源，并将第 14 条 Anthropic 排除条款内嵌核心授权，堵住 GNU AGPLv3 第 7 条被下游剥离的漏洞。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "independent-allowed",
+    "thirdPartyClaudeNote": {
+      "en": "Independent developers and companies remain free to run, modify, and self-host under AGPLNC-1.0 with their own chosen tools, without granting Anthropic any right to retain, train, evaluate, or distill.",
+      "zh": "允许独立开发者与企业在 AGPLNC-1.0 下自选工具运行、修改与自托管，同时不向 Anthropic 授予任何训练、评测或蒸馏权利。"
+    },
+    "nonClaudeInClaudeCode": "yes",
+    "nonContentTelemetryCarveout": "yes",
+    "employeePrivateUse": "partial",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": true,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "no",
+    "patentGrant": "yes",
+    "networkCopyleft": true,
+    "viralFlowDown": "yes",
+    "coversModelWeights": true,
+    "curePeriod30d": false,
+    "trademarkClean": true,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "b42318",
+  "badgeLabel": "AGPLNC--1.0",
+  "highlights": [
+    {
+      "en": "Directly addresses Neo4j v. PureThink by drafting an independent non-FSF text so §14 cannot be stripped under AGPLv3 §7.",
+      "zh": "针对 Neo4j v. PureThink 判例独立重写非 FSF 正文，防止下游借 AGPLv3 第 7 条删除附加限制。"
+    },
+    {
+      "en": "Covers network-accessible SaaS deployments (§13), M&A entity transfers (§10), EU TDM Art. 4(3), and 5 named Anthropic crawler tokens.",
+      "zh": "涵盖 SaaS 网络部署开源义务、并购/资产转让流转、欧盟 TDM 保留及 5 个官方 Anthropic 爬虫屏蔽规则。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Prohibits proprietary closed-source forks and closed SaaS wrappers by design (network copyleft).",
+      "zh": "强网络传染属性决定了它不允许闭源商用分支或闭源 SaaS 套壳。"
+    },
+    {
+      "en": "Incompatible with standard GPLv3 / AGPLv3 codebases due to the added entity restriction.",
+      "zh": "由于包含主体排除限制，与标准 GPLv3 / AGPLv3 项目不兼容。"
+    }
+  ]
+}

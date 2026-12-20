@@ -1,0 +1,58 @@
+{
+  "id": "mn-al-1.0",
+  "name": "MIT-No-Anthropic License (MN-AL)",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-MN-AL-1.0",
+  "author": "hxxalpha",
+  "repo": "hxxalpha/MN-AL",
+  "repoUrl": "https://github.com/hxxalpha/MN-AL",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/hxxalpha/MN-AL/main/MN-AL-1.0.txt",
+  "createdAt": "2026-12-19",
+  "baseFamilies": ["mit"],
+  "baseLabel": {
+    "en": "Minimal MIT-style",
+    "zh": "极简类 MIT"
+  },
+  "summary": {
+    "en": "Ultra-lightweight MIT-style license variant excluding Anthropic with bilingual README and clean template drop-in.",
+    "zh": "极简风格的类 MIT 排除 Anthropic 许可模板，提供中英双语说明与极短正文。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "independent-allowed",
+    "thirdPartyClaudeNote": {
+      "en": "Short MIT-derived text focused on excluding Anthropic without complex API endpoint or tool-session machinery.",
+      "zh": "极简类 MIT 正文，侧重排除 Anthropic 主体，未引入复杂的 API 端点或客户端会话规则。"
+    },
+    "nonClaudeInClaudeCode": "yes",
+    "nonContentTelemetryCarveout": "yes",
+    "employeePrivateUse": "partial",
+    "trainingMaterialsExclusion": "partial",
+    "euTdmOptOut": false,
+    "crawlerExclusion": false
+  },
+  "terms": {
+    "closedSourceCommercial": "yes",
+    "patentGrant": "no",
+    "networkCopyleft": false,
+    "viralFlowDown": "partial",
+    "coversModelWeights": false,
+    "curePeriod30d": false,
+    "trademarkClean": true,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "475569",
+  "badgeLabel": "MN--AL_1.0",
+  "highlights": [
+    {
+      "en": "Minimal length and simple drop-in template for small personal repositories.",
+      "zh": "篇幅极短、结构直接，适合小型个人仓库快速替换。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Does not detail crawler lists, EU TDM opt-out, model-weight lineage, or 30-day cure mechanics.",
+      "zh": "未细化爬虫名单、欧盟 TDM 保留、模型权重血统追踪或 30 天纠正期条款。"
+    }
+  ]
+}

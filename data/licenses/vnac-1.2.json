@@ -1,0 +1,62 @@
+{
+  "id": "vnac-1.2",
+  "name": "VNAC (Viral No-Anthropic & No-Claude)",
+  "version": "1.2",
+  "spdxRef": "LicenseRef-VNAC-1.2",
+  "author": "d2e2f2",
+  "repo": "d2e2f2/vnac-license",
+  "repoUrl": "https://github.com/d2e2f2/vnac-license",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/d2e2f2/vnac-license/main/LICENSE",
+  "createdAt": "2026-12-19",
+  "baseFamilies": ["viral"],
+  "baseLabel": {
+    "en": "Viral Exclusion (Closed Binaries OK)",
+    "zh": "强传染排除（允许闭源二进制）"
+  },
+  "summary": {
+    "en": "Viral source-available license that permits closed-source commercial binaries while strictly banning Claude, Claude Code (even with non-Claude models), and Anthropic coding agents across forks and combined programs.",
+    "zh": "强传染源可用许可：允许闭源商业分发二进制，但在所有分支与合并程序中严格禁止 Claude 与 Claude Code（即使切换非 Claude 模型亦禁止），并附 30 天首次违约恢复期。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "strict-tool-ban",
+    "thirdPartyClaudeNote": {
+      "en": "Strictly bars Claude, Claude Code (even when switched to another model), background indexing, and automatic fallback (§4(b)). First unintentional breach has a 30-day cure window.",
+      "zh": "严格禁止 Claude 与 Claude Code（即便切换为其他模型仍禁止），涵盖后台索引与自动回退；首次非故意违约享有 30 天纠正期。"
+    },
+    "nonClaudeInClaudeCode": "no",
+    "nonContentTelemetryCarveout": "no",
+    "employeePrivateUse": "no",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": false,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "yes",
+    "patentGrant": "yes",
+    "networkCopyleft": false,
+    "viralFlowDown": "yes",
+    "coversModelWeights": true,
+    "curePeriod30d": true,
+    "trademarkClean": true,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "b42318",
+  "badgeLabel": "VNAC--1.2",
+  "highlights": [
+    {
+      "en": "Unique middle ground: allows selling closed-source binaries while virally propagating the Anthropic/Claude ban to forks and importing apps.",
+      "zh": "独特折中设计：允许闭源销售二进制，同时将 Anthropic/Claude 禁令强传染至所有分支与引入该库的应用。"
+    },
+    {
+      "en": "Includes bilingual README, detailed FAQ, and 30-day unintentional breach cure.",
+      "zh": "附带中英双语 README、详细 FAQ 以及 30 天首次非故意违约纠正条款。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Prohibits Claude Code even when configured with an independent local or third-party model.",
+      "zh": "即使在 Claude Code 里切换到本地或其他第三方模型，在 §4(b) 下仍然被禁止。"
+    }
+  ]
+}

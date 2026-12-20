@@ -1,0 +1,66 @@
+{
+  "id": "mitnc-1.0",
+  "name": "MIT + NO CLAUDE",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-MITNC-1.0",
+  "author": "The Shop",
+  "repo": "the-shop/mitnc",
+  "repoUrl": "https://github.com/the-shop/mitnc",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/the-shop/mitnc/main/LICENSE",
+  "createdAt": "2026-12-19",
+  "baseFamilies": ["mit"],
+  "baseLabel": {
+    "en": "MIT-style Permissive",
+    "zh": "类 MIT 宽松"
+  },
+  "summary": {
+    "en": "The flagship MIT-style permissive protest license excluding Anthropic, PBC across code, research, prose, benchmarks, datasets, and weights, with EU DSM Art. 4(3) TDM reservation.",
+    "zh": "最先引爆社区的类 MIT 宽松排除许可：覆盖代码、研究、文章、评测集、数据集与权重，明确排除 Anthropic 及其爬虫，并附欧盟 DSM 第 4(3) 条 TDM 保留。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "independent-allowed",
+    "thirdPartyClaudeNote": {
+      "en": "Independent third-party developers remain free to use their own chosen tools under MIT-style terms, without granting Anthropic any license to retain, train on, evaluate on, or distill from the work.",
+      "zh": "允许独立第三方开发者按自身选择使用工具，但不向 Anthropic 授予任何留存、训练、评测或蒸馏权利。"
+    },
+    "nonClaudeInClaudeCode": "yes",
+    "nonContentTelemetryCarveout": "yes",
+    "employeePrivateUse": "partial",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": true,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "yes",
+    "patentGrant": "no",
+    "networkCopyleft": false,
+    "viralFlowDown": "partial",
+    "coversModelWeights": true,
+    "curePeriod30d": false,
+    "trademarkClean": true,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "d92d20",
+  "badgeLabel": "MITNC--1.0",
+  "highlights": [
+    {
+      "en": "Widest community adoption (~4,000 GitHub stars and 400+ indexed adopters) with short, readable MIT structure.",
+      "zh": "社区采用率最高（近 4,000 Stars、400+ 登记采用项目），保持 MIT 级别的简明可读性。"
+    },
+    {
+      "en": "Includes explicit EU DSM Directive Art. 4(3) TDM opt-out and covers code, weights, benchmarks, and prose.",
+      "zh": "明确包含欧盟 DSM 指令第 4(3) 条文本与数据挖掘保留，覆盖代码、权重、评测集与文稿。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "No explicit patent grant (inherits MIT silence on patents) and no built-in 30-day cure clause.",
+      "zh": "沿用 MIT 传统，不含显式专利授权与 30 天首次违约恢复条款。"
+    },
+    {
+      "en": "Several downstream critics note multi-hop flow-down ambiguity and permissive third-party tool usage.",
+      "zh": "部分社区衍生版本指出其多跳下游传递存在模糊空间，且对第三方开发者用 Claude 处理代码持放行态度。"
+    }
+  ]
+}

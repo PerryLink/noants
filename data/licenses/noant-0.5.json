@@ -1,0 +1,70 @@
+{
+  "id": "noant-0.5",
+  "name": "NoAnt License",
+  "version": "0.5",
+  "spdxRef": "LicenseRef-NoAnt-0.5",
+  "author": "Sakura Madoromi",
+  "repo": "sakura-madoromi/noant-license",
+  "repoUrl": "https://github.com/sakura-madoromi/noant-license",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/sakura-madoromi/noant-license/main/LICENSE",
+  "createdAt": "2026-12-20",
+  "baseFamilies": ["apache-2.0"],
+  "baseLabel": {
+    "en": "Modified Apache 2.0",
+    "zh": "改版 Apache 2.0"
+  },
+  "summary": {
+    "en": "Apache 2.0-based source-available license for software and model weights with byte-for-byte §§5–9 preservation, content-transmission endpoint boundary, training-material exclusion, and 30-day automatic cure.",
+    "zh": "基于 Apache 2.0 改写的软件与模型权重源可用许可：第 5–9 条逐字节保留、按内容传输精准划线受限端点、覆盖候选训练语料排除与 30 天首次违约自动恢复。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "content-boundary",
+    "thirdPartyClaudeNote": {
+      "en": "Prohibits transmitting any part of the Work (original, excerpted, summarized, tokenized, embedded) to Anthropic endpoints (§10(c)), with no ZDR exception. Non-Claude models in Claude Code and non-content auth/update/telemetry/error-tracking calls are permitted (§10(d)).",
+      "zh": "禁止向 Anthropic 受限端点传输本作品任何部分（含原文、节选、摘要、分词与向量，ZDR 不例外）；允许非 Claude 模型运行在 Claude Code 上，且豁免不含作品内容的鉴权、更新、遥测与错误追踪。"
+    },
+    "nonClaudeInClaudeCode": "yes",
+    "nonContentTelemetryCarveout": "yes",
+    "employeePrivateUse": "yes",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": false,
+    "crawlerExclusion": false
+  },
+  "terms": {
+    "closedSourceCommercial": "yes",
+    "patentGrant": "yes",
+    "networkCopyleft": false,
+    "viralFlowDown": "partial",
+    "coversModelWeights": true,
+    "curePeriod30d": true,
+    "trademarkClean": true,
+    "includesAgentGuards": true,
+    "includesVerifier": true
+  },
+  "badgeColor": "9f2448",
+  "badgeLabel": "NoAnt_0.5",
+  "highlights": [
+    {
+      "en": "Offline verify.py confirms byte-for-byte Apache 2.0 §§5–9 preservation and bidirectional patch round-trip.",
+      "zh": "内置离线 verify.py 校验脚本，验证第 5–9 条逐字节一致与正反向补丁往返。"
+    },
+    {
+      "en": "Explicitly distinguishes content-receiving inference/embedding APIs from non-content update checks, auth, telemetry, and error tracking.",
+      "zh": "精准区分接收作品内容的推理/嵌入端点与不含作品内容的更新检查、鉴权、遥测及错误追踪。"
+    },
+    {
+      "en": "Ships ready-to-apply CLAUDE.md and AGENTS.md compliance patches.",
+      "zh": "配套提供开箱即用的 CLAUDE.md 与 AGENTS.md 补丁。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Draft review version (0.5); has not undergone formal legal counsel review.",
+      "zh": "目前为 0.5 审阅稿，尚未经过正式律师审定。"
+    },
+    {
+      "en": "Does not include an explicit EU DSM Directive Art. 4(3) TDM opt-out clause or crawler User-Agent list.",
+      "zh": "正文未单独写明欧盟 DSM 指令第 4(3) 条 TDM 保留或具体爬虫 User-Agent 列表。"
+    }
+  ]
+}

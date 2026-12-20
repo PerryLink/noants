@@ -1,0 +1,63 @@
+{
+  "id": "mit-minus",
+  "name": "MIT minus (Multi-Entity Builder)",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-MIT-minus-An",
+  "author": "CTanNH",
+  "repo": "CTanNH/mit-minus",
+  "repoUrl": "https://github.com/CTanNH/mit-minus",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/CTanNH/mit-minus/main/README.md",
+  "homepageUrl": "https://ctannh.github.io/mit-minus/",
+  "createdAt": "2026-12-20",
+  "baseFamilies": ["multi", "mit", "apache-2.0", "bsd"],
+  "baseLabel": {
+    "en": "Interactive Builder (MIT / Apache / BSD)",
+    "zh": "交互式生成器（MIT / Apache / BSD）"
+  },
+  "summary": {
+    "en": "Interactive web & CLI builder generalizing MITNC across MIT, Apache 2.0, and BSD-3 for any company combination using periodic-table symbols (e.g. MIT minus An), with Concise/Hardened drafts and optional strict tool ban.",
+    "zh": "交互式网页与 CLI 生成器，将 MITNC 扩展至 MIT、Apache 2.0、BSD-3 及任意公司组合（如 MIT minus An），提供精简/强化双版本、30 天纠正期与可选严格工具禁令。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "configurable",
+    "thirdPartyClaudeNote": {
+      "en": "Defaults to No Pass-Through / Independent Users (devs keep their own tools), with an optional --strict-tools toggle to prohibit processing via excluded models/agents like Claude Code.",
+      "zh": "默认允许独立用户自选工具，也可勾选 --strict-tools 开关切换为严格禁止 Claude Code 等排除实体工具处理代码。"
+    },
+    "nonClaudeInClaudeCode": "partial",
+    "nonContentTelemetryCarveout": "partial",
+    "employeePrivateUse": "partial",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": true,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "yes",
+    "patentGrant": "partial",
+    "networkCopyleft": false,
+    "viralFlowDown": "partial",
+    "coversModelWeights": true,
+    "curePeriod30d": true,
+    "trademarkClean": false,
+    "includesAgentGuards": true,
+    "includesVerifier": false
+  },
+  "badgeColor": "c2410c",
+  "badgeLabel": "MIT_minus_An",
+  "highlights": [
+    {
+      "en": "Hardened draft covers global TDM opt-outs (EU DSM Art. 4(3), Japan Art. 30-4 proviso, Singapore ss. 243–244, US 17 U.S.C. §107(4) & §1202) and generates tdmrep.json + AGENTS.md/CLAUDE.md + robots.txt.",
+      "zh": "强化版覆盖欧盟/日本/新加坡/美国多法域 TDM 条款，一站式生成 LICENSE、tdmrep.json、CLAUDE.md 与 robots.txt。"
+    },
+    {
+      "en": "Includes 30-day cure, severability, and automatic GitHub hosting carve-out when excluding Microsoft.",
+      "zh": "内置 30 天纠正期、可分割条款，以及排除微软时的 GitHub 托管自动豁免。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Generated Apache-2.0 minus * names retain 'Apache-2.0' in shorthand notation; verify trademark compliance if publishing Apache-based outputs.",
+      "zh": "使用 Apache-2.0 基座生成的简称仍含 Apache-2.0 字样，对外发布时需自行留意 ASF 商标命名指引。"
+    }
+  ]
+}

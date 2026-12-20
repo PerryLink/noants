@@ -1,0 +1,62 @@
+{
+  "id": "no-anthropic-viral-1.0",
+  "name": "No-Anthropic Viral 1.0 (22-Profile Suite)",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-No-Anthropic-Viral-1.0",
+  "author": "jiwangyihao",
+  "repo": "jiwangyihao/no-anthropic-licenses",
+  "repoUrl": "https://github.com/jiwangyihao/no-anthropic-licenses",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/jiwangyihao/no-anthropic-licenses/main/RIDER.txt",
+  "createdAt": "2026-12-20",
+  "baseFamilies": ["multi", "viral", "agpl", "apache-2.0", "mit", "bsd"],
+  "baseLabel": {
+    "en": "22 Mainstream Profiles (Viral)",
+    "zh": "22 档主流基座套装（强传染）"
+  },
+  "summary": {
+    "en": "A suite of 22 standalone source-available profiles (MIT, Apache, GPL, AGPL, MPL, BSD, LGPL, CC) with infinite-hop viral propagation, recursive distillation lineage, and strict Claude/Claude Code prohibition.",
+    "zh": "覆盖 22 种主流许可基座的独立套装（MIT/Apache/GPL/AGPL/MPL/BSD/LGPL/CC），内置无限跳强传染、权重与合成数据血统追踪，以及严格的 Claude/Claude Code 禁令。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "strict-tool-ban",
+    "thirdPartyClaudeNote": {
+      "en": "Strictly bars Claude and Claude Code even via third-party APIs or zero-data-retention relays (V2), and covers brokers, resellers, sponsored labs, containers, and hosted SaaS/APIs.",
+      "zh": "严格禁止 Claude 与 Claude Code（即便经第三方中转或零数据留存 API 亦禁止），并覆盖数据代理、转售商、受赞助实验室、容器镜像与托管 SaaS。"
+    },
+    "nonClaudeInClaudeCode": "no",
+    "nonContentTelemetryCarveout": "no",
+    "employeePrivateUse": "no",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": true,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "partial",
+    "patentGrant": "partial",
+    "networkCopyleft": true,
+    "viralFlowDown": "yes",
+    "coversModelWeights": true,
+    "curePeriod30d": false,
+    "trademarkClean": true,
+    "includesAgentGuards": true,
+    "includesVerifier": false
+  },
+  "badgeColor": "991b1b",
+  "badgeLabel": "No--Anthropic_Viral",
+  "highlights": [
+    {
+      "en": "Covers 22 distinct base licenses as standalone non-conflicting grants (avoiding removable GPL §7 riders) plus a CLI switcher and agent migration skill.",
+      "zh": "22 档全部作为独立无冲突正文编写（规避 GPL §7 剥离），附带一键切换 CLI 与 Agent 迁移 Skill。"
+    },
+    {
+      "en": "Targets multi-hop laundering, compiled binaries, containers, SaaS wrappers, and teacher→synthetic→student distillation chains.",
+      "zh": "专门针对多跳洗白、闭源二进制、容器、SaaS 封装以及教师→合成数据→学生蒸馏链路设计防绕过条款。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Broadest and strictest scope in the ecosystem; its strict tool and recursive surface lock may create heavy compliance friction for downstream enterprise adopters.",
+      "zh": "目前生态内限制最严、覆盖面最广的方案；强传染与严格工具禁令会提高下游商业采纳的法务审核成本。"
+    }
+  ]
+}

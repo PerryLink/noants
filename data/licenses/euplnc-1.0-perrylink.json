@@ -1,0 +1,77 @@
+{
+  "id": "euplnc-1.0-perrylink",
+  "name": "EUPLNC-1.0 (PerryLink edition) — EUPL-1.2-Inspired Reciprocal + NO CLAUDE",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-PerryLink-EUPLNC-1.0",
+  "author": "PerryLink",
+  "repo": "PerryLink/euplnc",
+  "repoUrl": "https://github.com/PerryLink/euplnc",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/PerryLink/euplnc/main/LICENSE",
+  "homepageUrl": "https://github.com/PerryLink/nc-licenses",
+  "createdAt": "2026-12-20",
+  "baseFamilies": [
+    "viral"
+  ],
+  "baseLabel": {
+    "en": "EUPL-1.2-inspired reciprocal (independently drafted)",
+    "zh": "EUPL-1.2 启发的互惠许可（独立起草）"
+  },
+  "summary": {
+    "en": "PerryLink edition of an independently drafted, EUPL-1.2-inspired reciprocal license (not the EUPL): it requires derivative source and notices, has no compatibility list, Secondary License or network-source obligation, grants contributor patents, withholds all rights from Anthropic, PBC and other Excluded Parties, and bars every licensee (no Excluded Party is a licensee) from processing the work with Claude, Claude Code, Anthropic products or services, or other Excluded Party models, products, or services, subject to statutory exceptions.",
+    "zh": "PerryLink 版的独立起草、受 EUPL-1.2 启发的互惠许可（不是 EUPL）：要求衍生作品提供源码与声明，不含兼容许可清单、次级许可或网络源码义务，含贡献者专利授权，排除 Anthropic, PBC 及其他 Excluded Parties 的一切权利，并禁止所有被许可方（Excluded Party 不是被许可方）以 Claude、Claude Code、Anthropic 产品或服务、或其他 Excluded Party 的模型、产品或服务处理作品，但适用法域的法定例外可能限制该条件。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "strict-tool-ban",
+    "thirdPartyClaudeNote": {
+      "en": "Section 4(c) bars every licensee from submitting the work to, storing it with, or processing it using Claude, Claude Code, any Anthropic product or service, or any other Excluded Party's model, product, or service, even with training or retention disabled. Unrelated use of those tools is not restricted by this License.",
+      "zh": "第 4(c) 条 禁止所有被许可方向 Claude、Claude Code、任何 Anthropic 产品或服务、或其他 Excluded Party 的模型、产品或服务提交、存储或处理作品，即使关闭训练与保留亦同。不涉作品的工具使用不受本许可限制。"
+    },
+    "nonClaudeInClaudeCode": "no",
+    "nonContentTelemetryCarveout": "no",
+    "employeePrivateUse": "partial",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": false,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "no",
+    "patentGrant": "yes",
+    "networkCopyleft": false,
+    "viralFlowDown": "yes",
+    "coversModelWeights": true,
+    "curePeriod30d": true,
+    "trademarkClean": true,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "b42318",
+  "badgeLabel": "EUPLNC--1.0",
+  "highlights": [
+    {
+      "en": "Independently drafted, EUPL-1.2-inspired reciprocal terms (not the EUPL), with no EUPL compatibility list, Secondary License, or network-source obligation.",
+      "zh": "独立起草、受 EUPL-1.2 启发的互惠条款（不是 EUPL），不含 EUPL 兼容清单、次级许可或网络源码义务。"
+    },
+    {
+      "en": "Closes the 'independent-user' loophole: the prohibition applies to every licensee, no Excluded Party is a licensee, and it includes use of Claude Code with a non-Claude model.",
+      "zh": "堵住「独立第三方用户」例外：禁令适用于所有被许可方（Excluded Party 不是被许可方），且包括在 Claude Code 内切换非 Claude 模型的情形。"
+    },
+    {
+      "en": "PerryLink edition; six sibling editions are indexed at https://github.com/PerryLink/nc-licenses with their full LicenseRef-PerryLink-* identifiers.",
+      "zh": "PerryLink 版；同系列另外六个版本见 https://github.com/PerryLink/nc-licenses ，各版本均使用完整的 LicenseRef-PerryLink-* 标识。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Not open source under the OSD and not approved by OSI or the FSF; not the EUPL, a modified EUPL, or a Compatible Licence under the EUPL, and not affiliated with the European Union or the European Commission. Do not relabel existing EUPL code.",
+      "zh": "不符合 OSD，未获 OSI 或 FSF 认可；不是 EUPL、EUPL 修订版或 EUPL 的 Compatible Licence，也与欧盟或欧盟委员会无隶属关系；不可直接给既有 EUPL 代码改许可。"
+    },
+    {
+      "en": "TDM: the license contains only a conditional reservation referencing EU DSM Art. 4(3) to the extent applicable law permits and expressly makes no representation that it creates a TDM opt-out; no machine-readable signal is deployed.",
+      "zh": "TDM：许可仅包含在适用法律允许范围内对欧盟 DSM 第 4(3) 条的附条件权利保留，并明示不保证构成 TDM opt-out，也未部署机器可读信号。"
+    },
+    {
+      "en": "This entry covers the PerryLink edition (LicenseRef-PerryLink-EUPLNC-1.0), not the EUPL. Unrelated community drafts may use the short name EUPLNC-1.0; verify the upstream URL before adopting.",
+      "zh": "本条目为 PerryLink 版（LicenseRef-PerryLink-EUPLNC-1.0），不是 EUPL；其他独立社区草案可能使用 EUPLNC-1.0 短名，采用前请核对上游链接。"
+    }
+  ]
+}

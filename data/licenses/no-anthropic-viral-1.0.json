@@ -8,7 +8,17 @@
   "repoUrl": "https://github.com/jiwangyihao/no-anthropic-licenses",
   "rawLicenseUrl": "https://raw.githubusercontent.com/jiwangyihao/no-anthropic-licenses/main/RIDER.txt",
   "createdAt": "2026-12-20",
-  "baseFamilies": ["multi", "viral", "agpl", "apache-2.0", "mit", "bsd"],
+  "baseFamilies": [
+    "multi",
+    "viral",
+    "agpl",
+    "apache-2.0",
+    "mit",
+    "bsd",
+    "mpl",
+    "lgpl",
+    "attribution"
+  ],
   "baseLabel": {
     "en": "22 Mainstream Profiles (Viral)",
     "zh": "22 档主流基座套装（强传染）"

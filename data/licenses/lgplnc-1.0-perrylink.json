@@ -1,0 +1,77 @@
+{
+  "id": "lgplnc-1.0-perrylink",
+  "name": "LGPLNC-1.0 (PerryLink edition) — Library Additional Permissions + NO CLAUDE",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-PerryLink-LGPLNC-1.0",
+  "author": "PerryLink",
+  "repo": "PerryLink/lgplnc",
+  "repoUrl": "https://github.com/PerryLink/lgplnc",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/PerryLink/lgplnc/main/LICENSE",
+  "homepageUrl": "https://github.com/PerryLink/nc-licenses",
+  "createdAt": "2026-12-20",
+  "baseFamilies": [
+    "lgpl"
+  ],
+  "baseLabel": {
+    "en": "Library additional permissions on GPLNC-1.0",
+    "zh": "基于 GPLNC-1.0 的库链接附加许可"
+  },
+  "summary": {
+    "en": "PerryLink edition of independently drafted library additional permissions on GPLNC-1.0: it allows linking Libraries with Applications under other terms only if the Application's and Combined Work's terms withhold rights from Excluded Parties, with carve-outs for ordinary permissive dependencies and combined libraries; every licensee (no Excluded Party is a licensee) remains bound by the GPLNC-1.0 tool-use condition, subject to statutory exceptions.",
+    "zh": "PerryLink 版的独立起草库链接附加许可（基于 GPLNC-1.0）：仅在 Application 与 Combined Work 的条款也排除 Excluded Party 时，允许 Library 以其他条款链接；普通宽松依赖与组合库有例外。所有被许可方（Excluded Party 不是被许可方）仍受 GPLNC-1.0 的工具使用条件约束，但适用法域的法定例外可能限制该条件。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "strict-tool-ban",
+    "thirdPartyClaudeNote": {
+      "en": "Section 13(c) of GPLNC-1.0, applied through LGPLNC-1.0, bars every licensee from submitting the work to, storing it with, or processing it using Claude, Claude Code, any Anthropic product or service, or any other Excluded Party's model, product, or service, even with training or retention disabled. Unrelated use of those tools is not restricted by this License.",
+      "zh": "通过 LGPLNC-1.0 适用的 GPLNC-1.0 第 13(c) 条 禁止所有被许可方向 Claude、Claude Code、任何 Anthropic 产品或服务、或其他 Excluded Party 的模型、产品或服务提交、存储或处理作品，即使关闭训练与保留亦同。不涉作品的工具使用不受本许可限制。"
+    },
+    "nonClaudeInClaudeCode": "no",
+    "nonContentTelemetryCarveout": "no",
+    "employeePrivateUse": "partial",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": false,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "partial",
+    "patentGrant": "yes",
+    "networkCopyleft": false,
+    "viralFlowDown": "partial",
+    "coversModelWeights": true,
+    "curePeriod30d": true,
+    "trademarkClean": true,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "b42318",
+  "badgeLabel": "LGPLNC--1.0",
+  "highlights": [
+    {
+      "en": "Library additional permissions allow Applications under other terms while requiring the Application and Combined Work terms to withhold rights from Excluded Parties; ordinary permissive dependencies and combined libraries are addressed in sections 2.2 and 5.",
+      "zh": "库链接附加许可允许 Application 使用其他条款，但 Application 与 Combined Work 的条款也须排除 Excluded Party；普通宽松依赖与组合库分别见第 2.2 节和第 5 节。"
+    },
+    {
+      "en": "Closes the 'independent-user' loophole: the prohibition applies to every licensee, no Excluded Party is a licensee, and it includes use of Claude Code with a non-Claude model.",
+      "zh": "堵住「独立第三方用户」例外：禁令适用于所有被许可方（Excluded Party 不是被许可方），且包括在 Claude Code 内切换非 Claude 模型的情形。"
+    },
+    {
+      "en": "PerryLink edition; six sibling editions are indexed at https://github.com/PerryLink/nc-licenses with their full LicenseRef-PerryLink-* identifiers.",
+      "zh": "PerryLink 版；同系列另外六个版本见 https://github.com/PerryLink/nc-licenses ，各版本均使用完整的 LicenseRef-PerryLink-* 标识。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Not open source under the OSD and not approved by OSI or the FSF; not GNU LGPL, GPL or AGPL; the complete terms are the Base GPLNC-1.0 plus these additional permissions. Do not relabel existing LGPL or GPL code.",
+      "zh": "不符合 OSD，未获 OSI 或 FSF 认可；不是 GNU LGPL、GPL 或 AGPL；完整条款为 GPLNC-1.0 基座许可加本附加许可；不可直接给既有 LGPL 或 GPL 代码改许可。"
+    },
+    {
+      "en": "TDM: the license contains only a conditional reservation referencing EU DSM Art. 4(3) to the extent applicable law permits and expressly makes no representation that it creates a TDM opt-out; no machine-readable signal is deployed.",
+      "zh": "TDM：许可仅包含在适用法律允许范围内对欧盟 DSM 第 4(3) 条的附条件权利保留，并明示不保证构成 TDM opt-out，也未部署机器可读信号。"
+    },
+    {
+      "en": "This entry covers the PerryLink edition (LicenseRef-PerryLink-LGPLNC-1.0). Unrelated community drafts may use the short name LGPLNC-1.0; verify the upstream URL before adopting.",
+      "zh": "本条目为 PerryLink 版（LicenseRef-PerryLink-LGPLNC-1.0）；其他独立社区草案可能使用 LGPLNC-1.0 短名，采用前请核对上游链接。"
+    }
+  ]
+}

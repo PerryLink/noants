@@ -1,0 +1,77 @@
+{
+  "id": "agplnc-1.0-perrylink",
+  "name": "AGPLNC-1.0 (PerryLink edition) — AGPLv3-Derived Network Copyleft + NO CLAUDE",
+  "version": "1.0",
+  "spdxRef": "LicenseRef-PerryLink-AGPLNC-1.0",
+  "author": "PerryLink",
+  "repo": "PerryLink/agplnc",
+  "repoUrl": "https://github.com/PerryLink/agplnc",
+  "rawLicenseUrl": "https://raw.githubusercontent.com/PerryLink/agplnc/main/LICENSE",
+  "homepageUrl": "https://github.com/PerryLink/nc-licenses",
+  "createdAt": "2026-12-20",
+  "baseFamilies": [
+    "agpl"
+  ],
+  "baseLabel": {
+    "en": "AGPLv3-style network copyleft (modified)",
+    "zh": "AGPLv3 改写 · 网络强传染"
+  },
+  "summary": {
+    "en": "PerryLink edition of an AGPLv3-derived, source-available network-copyleft license: it keeps AGPLv3's remote-user source offer, patent, termination and warranty terms while withholding all rights from Anthropic, PBC and other Excluded Parties, and bars every licensee (no Excluded Party is a licensee) from processing the work with Claude, Claude Code, Anthropic products or services, or other Excluded Party models, products, or services, subject to statutory exceptions.",
+    "zh": "PerryLink 版的 AGPLv3 改写源可用网络强传染许可：保留 AGPLv3 的远程用户源码提供、专利、终止与保证条款，排除 Anthropic, PBC 及其他 Excluded Parties 的一切权利，并禁止所有被许可方（Excluded Party 不是被许可方）以 Claude、Claude Code、Anthropic 产品或服务、或其他 Excluded Party 的模型、产品或服务处理作品，但适用法域的法定例外可能限制该条件。"
+  },
+  "anthropicScope": {
+    "thirdPartyClaude": "strict-tool-ban",
+    "thirdPartyClaudeNote": {
+      "en": "Section 18(c) bars every licensee from submitting the work to, storing it with, or processing it using Claude, Claude Code, any Anthropic product or service, or any other Excluded Party's model, product, or service, even with training or retention disabled. Unrelated use of those tools is not restricted by this License.",
+      "zh": "第 18(c) 条 禁止所有被许可方向 Claude、Claude Code、任何 Anthropic 产品或服务、或其他 Excluded Party 的模型、产品或服务提交、存储或处理作品，即使关闭训练与保留亦同。不涉作品的工具使用不受本许可限制。"
+    },
+    "nonClaudeInClaudeCode": "no",
+    "nonContentTelemetryCarveout": "no",
+    "employeePrivateUse": "partial",
+    "trainingMaterialsExclusion": "yes",
+    "euTdmOptOut": false,
+    "crawlerExclusion": true
+  },
+  "terms": {
+    "closedSourceCommercial": "no",
+    "patentGrant": "yes",
+    "networkCopyleft": true,
+    "viralFlowDown": "yes",
+    "coversModelWeights": true,
+    "curePeriod30d": true,
+    "trademarkClean": true,
+    "includesAgentGuards": false,
+    "includesVerifier": false
+  },
+  "badgeColor": "b42318",
+  "badgeLabel": "AGPLNC--1.0",
+  "highlights": [
+    {
+      "en": "AGPLv3-style network copyleft plus patent grant and a 30-day reinstatement period for non-willful breaches, with the No-Claude exclusion.",
+      "zh": "在 No-Claude 排除之外采用 AGPLv3 式网络强传染，并含专利授权及针对非故意违约的 30 天恢复期。"
+    },
+    {
+      "en": "Closes the 'independent-user' loophole: the prohibition applies to every licensee, no Excluded Party is a licensee, and it includes use of Claude Code with a non-Claude model.",
+      "zh": "堵住「独立第三方用户」例外：禁令适用于所有被许可方（Excluded Party 不是被许可方），且包括在 Claude Code 内切换非 Claude 模型的情形。"
+    },
+    {
+      "en": "PerryLink edition; six sibling editions are indexed at https://github.com/PerryLink/nc-licenses with their full LicenseRef-PerryLink-* identifiers.",
+      "zh": "PerryLink 版；同系列另外六个版本见 https://github.com/PerryLink/nc-licenses ，各版本均使用完整的 LicenseRef-PerryLink-* 标识。"
+    }
+  ],
+  "caveats": [
+    {
+      "en": "Not open source under the OSD and not approved by OSI or the FSF; not GNU AGPLv3 and incompatible with AGPLv3, GPLv3, GPLv2, MPL-2.0 and other NC reciprocal editions. Do not relabel existing AGPL code.",
+      "zh": "不符合 OSD，未获 OSI 或 FSF 认可；不是 GNU AGPLv3，与 AGPLv3、GPLv3、GPLv2、MPL-2.0 及其他 NC 互惠版本不兼容；不可直接给既有 AGPL 代码改许可。"
+    },
+    {
+      "en": "TDM: the license contains only a conditional reservation referencing EU DSM Art. 4(3) to the extent applicable law permits and expressly makes no representation that it creates a TDM opt-out; no machine-readable signal is deployed.",
+      "zh": "TDM：许可仅包含在适用法律允许范围内对欧盟 DSM 第 4(3) 条的附条件权利保留，并明示不保证构成 TDM opt-out，也未部署机器可读信号。"
+    },
+    {
+      "en": "This entry covers the PerryLink edition (LicenseRef-PerryLink-AGPLNC-1.0). An unrelated community AGPLNC-1.0 (l1n80x/agplnc-license) already exists; verify the upstream URL before adopting.",
+      "zh": "本条目为 PerryLink 版（LicenseRef-PerryLink-AGPLNC-1.0）；较早的社区 AGPLNC-1.0（l1n80x/agplnc-license）使用相同短名，采用前请核对上游链接。"
+    }
+  ]
+}

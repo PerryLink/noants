@@ -6,8 +6,11 @@ export const FAMILY_LABELS: Record<BaseFamily, { en: string; zh: string }> = {
   mit: { en: "MIT", zh: "MIT 宽松" },
   "apache-2.0": { en: "Apache 2.0", zh: "Apache 2.0" },
   bsd: { en: "BSD-3", zh: "BSD-3" },
+  mpl: { en: "MPL / File-Level Copyleft", zh: "MPL 文件级传染" },
+  lgpl: { en: "LGPL / Library Copyleft", zh: "LGPL 库级弱传染" },
   agpl: { en: "AGPL / Network Copyleft", zh: "AGPL 网络强传染" },
   viral: { en: "Viral Exclusion", zh: "强传染排除" },
+  attribution: { en: "Attribution / Content", zh: "署名 / 内容" },
   multi: { en: "Multi-Profile / Builder", zh: "多档套装 / 生成器" },
 };
 

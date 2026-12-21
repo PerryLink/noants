@@ -67,8 +67,11 @@ const ALL_FAMILIES: BaseFamily[] = [
   "mit",
   "apache-2.0",
   "bsd",
+  "mpl",
+  "lgpl",
   "agpl",
   "viral",
+  "attribution",
   "multi",
 ];
 

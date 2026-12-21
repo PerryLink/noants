@@ -1,5 +1,5 @@
 {
-  "id": "gplnc-1.0",
+  "id": "gplnc-1.0-perrylink",
   "name": "GPLNC-1.0 (PerryLink edition) — GPLv3-Derived Copyleft + NO CLAUDE",
   "version": "1.0",
   "spdxRef": "LicenseRef-PerryLink-GPLNC-1.0",
@@ -23,8 +23,8 @@
   "anthropicScope": {
     "thirdPartyClaude": "strict-tool-ban",
     "thirdPartyClaudeNote": {
-      "en": "Section 13(c) bars every licensee from submitting the work to, storing it with, or processing it using Claude, Claude Code, any Anthropic product or service, or any other Excluded Party model, product, or service, even with training or retention disabled. Compliance with source-offer duties is expressly allowed and creates no Anthropic rights. Unrelated use of those tools is not addressed.",
-      "zh": "第 13(c) 条禁止所有被许可方向 Claude、Claude Code、任何 Anthropic 产品或服务、或其他 Excluded Party 的模型、产品或服务提交、存储或处理作品，即使关闭训练与保留亦同；履行源码提供义务被明确允许且不因此授予 Anthropic 任何权利。不涉作品的工具使用不在限制范围内。"
+      "en": "Section 13(c) bars every licensee from submitting the work to, storing it with, or processing it using Claude, Claude Code, any Anthropic product or service, or any other Excluded Party's model, product, or service, even with training or retention disabled. Unrelated use of those tools is not restricted by this License.",
+      "zh": "第 13(c) 条 禁止所有被许可方向 Claude、Claude Code、任何 Anthropic 产品或服务、或其他 Excluded Party 的模型、产品或服务提交、存储或处理作品，即使关闭训练与保留亦同。不涉作品的工具使用不受本许可限制。"
     },
     "nonClaudeInClaudeCode": "no",
     "nonContentTelemetryCarveout": "no",
